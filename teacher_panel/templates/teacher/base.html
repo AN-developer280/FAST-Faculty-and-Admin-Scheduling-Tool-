@@ -1,0 +1,533 @@
+{% load static %}
+{% load tailwind_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}FAST Teacher Portal{% endblock %}</title>
+
+    {% tailwind_css %}
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Theme Initialization -->
+    <script>
+        const savedTheme = localStorage.getItem("fast-theme");
+        const systemDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+        ).matches;
+
+        if (savedTheme === "dark" || (!savedTheme && systemDark)) {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, system-ui, sans-serif;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: #0891b2;
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 5px;
+            width: 5px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #0891b2;
+            border-radius: 10px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: #5b7a8c;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .sidebar-link:hover {
+            background: linear-gradient(90deg, #cffafe, #dbeafe);
+            color: #0369a1;
+            transform: translateX(4px);
+        }
+
+        .sidebar-link.active-link {
+            background: linear-gradient(90deg, #cffafe, #dbeafe);
+            color: #0369a1;
+        }
+
+        .dark .sidebar-link {
+            color: #a9c3d4;
+        }
+
+        .dark .sidebar-link:hover,
+        .dark .sidebar-link.active-link {
+            background: linear-gradient(90deg, #123c53, #173b65);
+            color: #67e8f9;
+        }
+    </style>
+
+    {% block page_css %}{% endblock %}
+</head>
+
+<body class="min-h-screen bg-[#e9f7fb] text-[#0e2a3a]
+             transition-colors duration-300
+             dark:bg-[#06182a] dark:text-[#e3f4fb]">
+
+    <!-- Mobile Overlay -->
+    <div id="sidebarOverlay"
+         class="fixed inset-0 z-40 hidden bg-slate-950/50 backdrop-blur-sm lg:hidden">
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+           class="fixed left-0 top-0 z-50 flex h-screen w-72
+                  -translate-x-full flex-col
+                  border-r border-cyan-100 bg-white
+                  shadow-xl transition-transform duration-300
+                  dark:border-slate-700 dark:bg-[#0b2238]
+                  lg:translate-x-0">
+
+        <!-- Logo -->
+        <div class="flex h-20 items-center justify-between border-b
+                    border-cyan-100 px-6 dark:border-slate-700">
+
+            <a href="#" class="flex items-center gap-3">
+
+                <div class="flex h-11 w-11 items-center justify-center
+                            rounded-xl bg-linear-to-br from-cyan-500 to-blue-600
+                            text-xl text-white shadow-lg shadow-cyan-500/30">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-wide text-[#075985]
+                               dark:text-cyan-300">
+                        FAST
+                    </h1>
+
+                    <p class="text-[10px] font-semibold uppercase tracking-[2px]
+                              text-slate-500 dark:text-slate-400">
+                        Teacher Portal
+                    </p>
+                </div>
+            </a>
+
+            <!-- Mobile Close -->
+            <button id="closeSidebar"
+                    type="button"
+                    class="text-xl text-slate-500 hover:text-red-500 lg:hidden">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-scroll flex-1 space-y-1 overflow-y-auto px-4 py-6">
+
+            <!-- Main Menu -->
+            <p class="mb-3 px-3 text-xs font-bold uppercase tracking-widest text-slate-400">
+                Main Menu
+            </p>
+
+            <a href="{% url 'teacher:home' %}" class="sidebar-link active-link">
+                <i class="fa-solid fa-house w-5"></i>
+                Home
+            </a>
+
+
+            <!-- Academic -->
+            <p class="mb-3 mt-7 px-3 text-xs font-bold uppercase tracking-widest text-slate-400">
+                Academic
+            </p>
+
+            <a href="{% url 'teacher:department' %}" class="sidebar-link">
+                <i class="fa-solid fa-building-columns w-5"></i>
+                Department
+            </a>
+
+            <a href="{% url 'teacher:timetable' %}" class="sidebar-link">
+                <i class="fa-solid fa-calendar-days w-5"></i>
+                Timetable
+            </a>
+
+            <a href="{% url 'teacher:syllabus_tracker' %}" class="sidebar-link">
+                <i class="fa-solid fa-list-check w-5"></i>
+                Syllabus Tracker
+            </a>
+
+            <a href="{% url 'teacher:attendance' %}" class="sidebar-link">
+                <i class="fa-solid fa-clipboard-check w-5"></i>
+                Attendance
+            </a>
+
+            <a href="{% url 'teacher:teacher_diary' %}" class="sidebar-link">
+                <i class="fa-solid fa-book-open w-5"></i>
+                Teacher Diary
+            </a>
+
+
+            <!-- Communication -->
+            <p class="mb-3 mt-7 px-3 text-xs font-bold uppercase tracking-widest text-slate-400">
+                Communication
+            </p>
+
+            <a href="{% url 'teacher:leave_request' %}" class="sidebar-link">
+                <i class="fa-solid fa-envelope-open-text w-5"></i>
+                Leave & Request
+            </a>
+
+            <a href="{% url 'teacher:announcements' %}" class="sidebar-link">
+                <i class="fa-solid fa-bullhorn w-5"></i>
+                Announcements
+            </a>
+
+
+            <!-- Performance -->
+            <p class="mb-3 mt-7 px-3 text-xs font-bold uppercase tracking-widest text-slate-400">
+                Performance
+            </p>
+
+            <a href="{% url 'teacher:my_report' %}" class="sidebar-link">
+                <i class="fa-solid fa-chart-line w-5"></i>
+                My Report
+            </a>
+
+            <a href="{% url 'teacher:my_pay' %}" class="sidebar-link">
+                <i class="fa-solid fa-wallet w-5"></i>
+                My Pay
+            </a>
+
+
+            <!-- Account -->
+            <p class="mb-3 mt-7 px-3 text-xs font-bold uppercase tracking-widest text-slate-400">
+                Account
+            </p>
+
+            <a href="{% url 'teacher:profile' %}" class="sidebar-link">
+                <i class="fa-solid fa-user-circle w-5"></i>
+                Profile
+            </a>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="border-t border-cyan-100 p-4 dark:border-slate-700">
+
+            <div class="rounded-xl bg-linear-to-r from-cyan-50 to-blue-50
+                        p-4 dark:from-slate-800 dark:to-slate-700">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="flex h-10 w-10 items-center justify-center
+                                rounded-full bg-cyan-500 text-white">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+
+                    <div>
+                        <p class="text-sm font-bold">Teacher</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Faculty Member
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Area -->
+    <div class="min-h-screen lg:ml-72">
+
+        <!-- Topbar -->
+        <header class="fixed left-0 right-0 top-0 z-30 flex h-20
+                       items-center justify-between border-b
+                       border-cyan-100 bg-white/90 px-4
+                       shadow-sm backdrop-blur-xl
+                       dark:border-slate-700 dark:bg-[#0b2238]/90
+                       sm:px-6 lg:left-72 lg:px-8">
+
+            <div class="flex items-center gap-4">
+
+                <!-- Mobile Menu -->
+                <button id="openSidebar"
+                        type="button"
+                        class="flex h-10 w-10 items-center justify-center
+                               rounded-xl bg-cyan-50 text-cyan-700
+                               transition hover:bg-cyan-100
+                               dark:bg-slate-700 dark:text-cyan-300
+                               lg:hidden">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+
+                <div>
+                    <h2 class="text-lg font-bold text-[#075985]
+                               dark:text-cyan-300 sm:text-xl">
+                        {% block page_heading %}Home{% endblock %}
+                    </h2>
+
+                    <p class="hidden text-xs text-slate-500 dark:text-slate-400 sm:block">
+                        Faculty and Admin Scheduling Tool
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="flex items-center gap-2 sm:gap-4">
+
+              <!-- Search -->
+<div class="relative">
+
+    <button type="button"
+            id="teacher-search-toggle"
+            aria-label="Open search"
+            aria-expanded="false"
+            class="flex h-10 w-10 items-center justify-center
+                   rounded-xl text-slate-500 transition
+                   hover:bg-cyan-50 hover:text-cyan-600
+                   dark:hover:bg-slate-700 dark:hover:text-cyan-300">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+    </button>
+
+
+    <!-- Search Dropdown -->
+    <div id="teacher-search-panel"
+         class="absolute right-0 top-14 z-50 hidden
+                w-[320px] rounded-2xl border border-slate-200
+                bg-white p-4 shadow-xl
+                dark:border-slate-700 dark:bg-[#0d2942]
+                sm:w-95">
+
+        <!-- Search Input -->
+        <div class="relative">
+
+            <i class="fa-solid fa-magnifying-glass
+                      absolute left-4 top-1/2
+                      -translate-y-1/2 text-slate-400"></i>
+
+            <input type="text"
+                   id="teacher-search-input"
+                   placeholder="Search pages..."
+                   autocomplete="off"
+                   class="w-full rounded-xl border border-slate-200
+                          bg-slate-50 py-3 pl-11 pr-4 text-sm
+                          text-slate-800 outline-none
+                          focus:border-cyan-500
+                          dark:border-slate-700
+                          dark:bg-[#102f4a] dark:text-white">
+
+        </div>
+
+
+        <!-- Search Results Heading -->
+        <p class="mb-3 mt-4 text-xs font-semibold uppercase
+                  tracking-wider text-slate-400">
+            Search Results
+        </p>
+
+
+        <!-- Results -->
+        <div id="teacher-search-results"
+             class="max-h-64 space-y-1 overflow-y-auto">
+
+            <p class="py-4 text-center text-sm text-slate-400">
+                Start typing to search portal pages.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+                <!-- Notifications -->
+                <button type="button"
+                        class="relative flex h-10 w-10 items-center justify-center
+                               rounded-xl text-slate-500 transition
+                               hover:bg-cyan-50 hover:text-cyan-600
+                               dark:hover:bg-slate-700 dark:hover:text-cyan-300">
+
+                    <i class="fa-solid fa-bell text-lg"></i>
+
+                    <span class="absolute right-2 top-2 h-2 w-2
+                                 rounded-full bg-red-500 ring-2 ring-white
+                                 dark:ring-[#0b2238]"></span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button id="themeToggle"
+                        type="button"
+                        aria-label="Toggle theme"
+                        class="flex h-10 w-10 items-center justify-center
+                               rounded-xl bg-amber-50 text-amber-500
+                               transition duration-300
+                               hover:rotate-12 hover:bg-amber-100
+                               dark:bg-slate-700 dark:text-cyan-300
+                               dark:hover:bg-slate-600">
+
+                    <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
+                </button>
+
+             <!-- Profile -->
+<div class="hidden items-center gap-3 border-l
+            border-slate-200 pl-4 dark:border-slate-700 sm:flex">
+
+    <!-- Profile Picture -->
+    <div class="flex h-10 w-10 shrink-0 items-center
+                justify-center overflow-hidden rounded-full
+                bg-linear-to-br from-cyan-500 to-blue-600
+                text-white">
+
+        {% if profile.profile_picture %}
+
+            <img src="{{ profile.profile_picture.url }}"
+                 alt="Teacher Profile"
+                 class="h-full w-full object-cover">
+
+        {% else %}
+
+            <i class="fa-solid fa-chalkboard-user"></i>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Teacher Information -->
+    <div class="hidden md:block">
+
+        <p class="text-sm font-bold text-slate-800 dark:text-white">
+            Teacher
+        </p>
+
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+            Faculty Member
+        </p>
+
+    </div>
+
+</div>
+                <!-- Logout -->
+                <a href="#"
+                   class="flex h-10 w-10 items-center justify-center
+                          rounded-xl text-red-500 transition
+                          hover:bg-red-50 hover:text-red-600
+                          dark:hover:bg-red-500/10">
+                    <i class="fa-solid fa-right-from-bracket text-lg"></i>
+                </a>
+
+            </div>
+        </header>
+
+
+        <!-- Page Content -->
+        <main class="px-4 pb-8 pt-28 sm:px-6 lg:px-8">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+
+    <!-- Sidebar & Theme Scripts -->
+    <script>
+
+        // Sidebar
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+
+        document.getElementById("openSidebar").addEventListener("click", () => {
+            sidebar.classList.remove("-translate-x-full");
+            overlay.classList.remove("hidden");
+        });
+
+        function closeSidebar() {
+            sidebar.classList.add("-translate-x-full");
+            overlay.classList.add("hidden");
+        }
+
+        document.getElementById("closeSidebar").addEventListener(
+            "click", closeSidebar
+        );
+
+        overlay.addEventListener("click", closeSidebar);
+
+
+        // Theme
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = document.getElementById("themeIcon");
+
+        function updateThemeIcon() {
+            const isDark = document.documentElement.classList.contains("dark");
+
+            themeIcon.className = isDark
+                ? "fa-solid fa-sun text-lg"
+                : "fa-solid fa-moon text-lg";
+        }
+
+        themeToggle.addEventListener("click", () => {
+
+            const isDark = document.documentElement.classList.contains("dark");
+
+            const newTheme = isDark ? "light" : "dark";
+
+            document.documentElement.classList.toggle(
+                "dark", newTheme === "dark"
+            );
+
+            localStorage.setItem("fast-theme", newTheme);
+
+            updateThemeIcon();
+        });
+
+        updateThemeIcon();
+
+
+        // Follow system theme until user manually selects one
+        window.matchMedia("(prefers-color-scheme: dark)")
+            .addEventListener("change", (event) => {
+
+                if (!localStorage.getItem("fast-theme")) {
+                    document.documentElement.classList.toggle(
+                        "dark", event.matches
+                    );
+
+                    updateThemeIcon();
+                }
+            });
+
+    </script>
+
+    {% block page_js %}
+    <script src="{% static 'teacher/js/topbar_search.js' %}"></script>
+{% endblock %}
+
+</body>
+</html>

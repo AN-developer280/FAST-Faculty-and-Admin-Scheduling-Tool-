@@ -1,0 +1,417 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Timetable Management | FAST{% endblock %}
+
+{% block page_heading %}Timetable Management{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="mb-8">
+    <h2 class="text-2xl font-bold text-slate-800 dark:text-white">
+        Timetable Management
+    </h2>
+
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        View and manage timetables of all teachers.
+    </p>
+</div>
+
+
+<!-- Filters -->
+<div class="mb-6 rounded-2xl border border-slate-200 bg-white p-5
+            shadow-sm dark:border-slate-700 dark:bg-[#0d2942]">
+
+    <div class="mb-4">
+        <h3 class="font-semibold text-slate-800 dark:text-white">
+            Filter Timetables
+        </h3>
+
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Find schedules by teacher or academic details.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+
+        <!-- Teacher -->
+        <select id="teacherFilter"
+            class="rounded-xl border border-slate-200 bg-slate-50
+                   px-4 py-3 text-sm outline-none
+                   focus:border-cyan-500
+                   dark:border-slate-600 dark:bg-[#092238]
+                   dark:text-slate-300">
+
+            <option value="">All Teachers</option>
+
+            {% for teacher in teachers %}
+                <option value="{{ teacher.name|lower }}">
+                    {{ teacher.name }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+
+        <!-- Department -->
+        <select id="departmentFilter"
+            class="rounded-xl border border-slate-200 bg-slate-50
+                   px-4 py-3 text-sm outline-none
+                   focus:border-cyan-500
+                   dark:border-slate-600 dark:bg-[#092238]
+                   dark:text-slate-300">
+
+            <option value="">All Departments</option>
+
+            {% for department in departments %}
+                <option value="{{ department.name|lower }}">
+                    {{ department.name }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+
+        <!-- Semester -->
+        <select id="semesterFilter"
+            class="rounded-xl border border-slate-200 bg-slate-50
+                   px-4 py-3 text-sm outline-none
+                   focus:border-cyan-500
+                   dark:border-slate-600 dark:bg-[#092238]
+                   dark:text-slate-300">
+
+            <option value="">All Semesters</option>
+
+            {% for semester in semesters %}
+                <option value="{{ semester.name|lower }}">
+                    {{ semester.name }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+
+        <!-- Section -->
+        <select id="sectionFilter"
+            class="rounded-xl border border-slate-200 bg-slate-50
+                   px-4 py-3 text-sm outline-none
+                   focus:border-cyan-500
+                   dark:border-slate-600 dark:bg-[#092238]
+                   dark:text-slate-300">
+
+            <option value="">All Sections</option>
+
+            <option value="a">Section A</option>
+            <option value="b">Section B</option>
+            <option value="c">Section C</option>
+
+        </select>
+
+
+        <!-- Day -->
+        <select id="dayFilter"
+            class="rounded-xl border border-slate-200 bg-slate-50
+                   px-4 py-3 text-sm outline-none
+                   focus:border-cyan-500
+                   dark:border-slate-600 dark:bg-[#092238]
+                   dark:text-slate-300">
+
+            <option value="">All Days</option>
+            <option value="monday">Monday</option>
+            <option value="tuesday">Tuesday</option>
+            <option value="wednesday">Wednesday</option>
+            <option value="thursday">Thursday</option>
+            <option value="friday">Friday</option>
+            <option value="saturday">Saturday</option>
+
+        </select>
+
+    </div>
+</div>
+
+
+<!-- Timetable Table -->
+<div class="overflow-hidden rounded-2xl border border-slate-200
+            bg-white shadow-sm dark:border-slate-700
+            dark:bg-[#0d2942]">
+
+
+    <!-- Table Header -->
+    <div class="flex flex-col justify-between gap-3 border-b
+                border-slate-200 px-6 py-5 sm:flex-row sm:items-center
+                dark:border-slate-700">
+
+        <div>
+            <h3 class="font-semibold text-slate-800 dark:text-white">
+                All Teachers' Timetables
+            </h3>
+
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                View scheduled lectures of every teacher.
+            </p>
+        </div>
+
+
+        <!-- Export -->
+        <button type="button"
+            class="inline-flex items-center justify-center gap-2
+                   rounded-xl border border-cyan-200 px-4 py-2.5
+                   text-sm font-medium text-cyan-700
+                   transition hover:bg-cyan-50
+                   dark:border-cyan-800 dark:text-cyan-400
+                   dark:hover:bg-cyan-500/10">
+
+            <i class="fa-solid fa-download"></i>
+            Export
+
+        </button>
+
+    </div>
+
+
+    <!-- Table -->
+    <div class="w-full overflow-x-auto">
+
+        <table class="w-full min-w-262.5 text-left text-sm">
+
+            <!-- Table Head -->
+            <thead class="bg-slate-50 text-xs uppercase tracking-wider
+                          text-slate-500 dark:bg-[#092238]
+                          dark:text-slate-400">
+
+                <tr>
+                    <th class="px-6 py-4">Day</th>
+                    <th class="px-6 py-4">Time</th>
+                    <th class="px-6 py-4">Subject</th>
+                    <th class="px-6 py-4">Teacher</th>
+                    <th class="px-6 py-4">Department</th>
+                    <th class="px-6 py-4">Semester</th>
+                    <th class="px-6 py-4">Classroom</th>
+                    <th class="px-6 py-4 text-right">Actions</th>
+                </tr>
+
+            </thead>
+
+
+            <!-- Table Body -->
+            <tbody id="timetableBody"
+                   class="divide-y divide-slate-100 dark:divide-slate-700">
+
+
+                {% for item in timetable %}
+
+                <tr class="timetable-row transition hover:bg-slate-50
+                           dark:hover:bg-[#123653]"
+
+                    data-teacher="{{ item.teacher|lower }}"
+                    data-department="{{ item.department|lower }}"
+                    data-semester="{{ item.semester|lower }}"
+                    data-section="{{ item.section|lower }}"
+                    data-day="{{ item.day|lower }}">
+
+
+                    <!-- Day -->
+                    <td class="px-6 py-4 text-slate-700 dark:text-slate-300">
+                        {{ item.day }}
+                    </td>
+
+
+                    <!-- Time -->
+                    <td class="whitespace-nowrap px-6 py-4
+                               text-slate-700 dark:text-slate-300">
+
+                        {{ item.start_time }} - {{ item.end_time }}
+
+                    </td>
+
+
+                    <!-- Subject -->
+                    <td class="px-6 py-4 font-medium
+                               text-slate-800 dark:text-white">
+
+                        {{ item.subject }}
+
+                    </td>
+
+
+                    <!-- Teacher -->
+                    <td class="px-6 py-4 text-slate-600 dark:text-slate-300">
+                        {{ item.teacher }}
+                    </td>
+
+
+                    <!-- Department -->
+                    <td class="px-6 py-4 text-slate-600 dark:text-slate-300">
+                        {{ item.department }}
+                    </td>
+
+
+                    <!-- Semester / Section -->
+                    <td class="px-6 py-4 text-slate-600 dark:text-slate-300">
+
+                        {{ item.semester }} / {{ item.section }}
+
+                    </td>
+
+
+                    <!-- Classroom -->
+                    <td class="px-6 py-4 text-slate-600 dark:text-slate-300">
+                        {{ item.classroom }}
+                    </td>
+
+
+                    <!-- Actions -->
+                    <td class="px-6 py-4 text-right">
+
+                        <button type="button"
+                            title="View Timetable"
+                            class="mr-3 text-cyan-600 transition
+                                   hover:text-cyan-700">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+
+                        <button type="button"
+                            title="Edit Timetable"
+                            class="mr-3 text-blue-600 transition
+                                   hover:text-blue-700">
+
+                            <i class="fa-solid fa-pen-to-square"></i>
+
+                        </button>
+
+
+                        <button type="button"
+                            title="Delete Timetable"
+                            class="text-red-500 transition
+                                   hover:text-red-600">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" class="px-6 py-16 text-center">
+
+                        <div class="mx-auto mb-4 flex h-16 w-16
+                                    items-center justify-center rounded-2xl
+                                    bg-cyan-50 text-cyan-600
+                                    dark:bg-cyan-500/10 dark:text-cyan-400">
+
+                            <i class="fa-solid fa-calendar-days text-2xl"></i>
+
+                        </div>
+
+                        <h3 class="font-semibold text-slate-800 dark:text-white">
+                            No Timetable Found
+                        </h3>
+
+                        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                            Teacher timetables will appear here once available.
+                        </p>
+
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+
+                <!-- No Filter Results -->
+                <tr id="noFilterResults" class="hidden">
+
+                    <td colspan="8" class="px-6 py-12 text-center">
+
+                        <i class="fa-solid fa-filter-circle-xmark
+                                  mb-3 text-3xl text-slate-400"></i>
+
+                        <p class="font-medium text-slate-700 dark:text-white">
+                            No Matching Timetable
+                        </p>
+
+                        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                            Try changing your selected filters.
+                        </p>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- Filter JavaScript -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const filters = [
+        { id: "teacherFilter", key: "teacher" },
+        { id: "departmentFilter", key: "department" },
+        { id: "semesterFilter", key: "semester" },
+        { id: "sectionFilter", key: "section" },
+        { id: "dayFilter", key: "day" }
+    ];
+
+    const rows = document.querySelectorAll(".timetable-row");
+    const noResults = document.getElementById("noFilterResults");
+
+    function filterTimetable() {
+
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+
+            let match = true;
+
+            filters.forEach(filter => {
+
+                const selectedValue =
+                    document.getElementById(filter.id).value;
+
+                const rowValue = row.dataset[filter.key];
+
+                if (selectedValue && selectedValue !== rowValue) {
+                    match = false;
+                }
+
+            });
+
+            row.classList.toggle("hidden", !match);
+
+            if (match) {
+                visibleCount++;
+            }
+
+        });
+
+        noResults.classList.toggle("hidden", visibleCount !== 0);
+
+    }
+
+    filters.forEach(filter => {
+
+        document.getElementById(filter.id)
+            .addEventListener("change", filterTimetable);
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

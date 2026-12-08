@@ -1,0 +1,376 @@
+ 
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | FAST</title>
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Theme Initialization -->
+    <script>
+        const savedTheme = localStorage.getItem("fast-theme");
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "dark" || (!savedTheme && systemDark)) {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-3 sm:p-5
+             bg-linear-to-br from-[#e9f7fb] via-[#f4fbfd] to-[#dceff8]
+             dark:from-[#06182a] dark:via-[#09243a] dark:to-[#06182a]
+             text-[#0e2a3a] dark:text-[#e3f4fb]
+             transition-colors duration-300">
+
+    <!-- Main Container -->
+    <div class="w-full max-w-5xl grid md:grid-cols-2
+                bg-white dark:bg-[#0d2942]
+                rounded-3xl overflow-hidden shadow-2xl
+                border border-slate-200 dark:border-slate-700">
+
+        <!-- Left Side: Branding -->
+        <div class="hidden md:flex flex-col justify-between
+                    bg-linear-to-br from-cyan-600 to-blue-700
+                    text-white p-8 lg:p-10">
+
+            <div>
+
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+
+                    <div class="w-11 h-11 rounded-xl bg-white/20
+                                flex items-center justify-center">
+
+                        <i class="fa-solid fa-building-columns text-xl"></i>
+
+                    </div>
+
+                    <div>
+                        <h1 class="text-2xl font-extrabold">FAST</h1>
+
+                        <p class="text-[10px] tracking-widest text-white/70">
+                            FACULTY MANAGEMENT
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Welcome Text -->
+                <div class="mt-14 lg:mt-16">
+
+                    <h2 class="text-3xl lg:text-4xl font-extrabold leading-tight">
+                        Welcome Back!
+                    </h2>
+
+                    <p class="mt-4 text-sm lg:text-base text-white/80 leading-7">
+                        Access your personalized portal and manage
+                        your academic activities through one
+                        centralized platform.
+                    </p>
+
+                </div>
+
+                <!-- Features -->
+                <div class="mt-8 space-y-4">
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-9 h-9 rounded-lg bg-white/15
+                                    flex items-center justify-center">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+
+                        <span class="text-sm font-medium">
+                            Smart Scheduling
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-9 h-9 rounded-lg bg-white/15
+                                    flex items-center justify-center">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <span class="text-sm font-medium">
+                            Faculty Management
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-9 h-9 rounded-lg bg-white/15
+                                    flex items-center justify-center">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <span class="text-sm font-medium">
+                            Academic Reports
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="text-xs text-white/60 mt-8">
+                Faculty & Admin Scheduling Tool
+            </p>
+
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="p-5 sm:p-8 lg:p-10 flex flex-col justify-center">
+
+            <!-- Top Bar -->
+            <div class="flex items-center justify-between mb-5">
+
+                <!-- Mobile Logo -->
+                <div class="flex md:hidden items-center gap-2">
+
+                    <div class="w-9 h-9 rounded-xl
+                                bg-linear-to-br from-cyan-600 to-blue-600
+                                text-white flex items-center justify-center">
+
+                        <i class="fa-solid fa-building-columns"></i>
+
+                    </div>
+
+                    <span class="text-xl font-extrabold">FAST</span>
+
+                </div>
+
+                <!-- Theme Button -->
+                <button id="theme-toggle"
+                        type="button"
+                        class="w-9 h-9 rounded-xl
+                               border border-slate-200 dark:border-slate-700
+                               flex items-center justify-center
+                               hover:bg-slate-100 dark:hover:bg-slate-800
+                               transition ml-auto">
+
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+
+                </button>
+
+            </div>
+
+            <!-- Heading -->
+            <div class="mb-5">
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold">
+                    Sign In
+                </h2>
+
+                <p class="text-sm text-slate-500
+                          dark:text-slate-400 mt-2">
+
+                    Enter your account details to continue.
+
+                </p>
+
+            </div>
+
+            <!-- Django Messages -->
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="mb-3 p-3 rounded-xl text-xs
+                        {% if message.tags == 'error' %}
+                            bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300
+                        {% else %}
+                            bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300
+                        {% endif %}">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+            <!-- Login Form -->
+            <form method="POST" action="" id="login-form">
+
+                {% csrf_token %}
+
+                <!-- Username / Email -->
+                <div class="mb-4">
+
+                    <label for="username"
+                           class="block text-sm font-semibold mb-2">
+
+                        Username or Email
+
+                    </label>
+
+                    <div class="relative">
+
+                        <i class="fa-solid fa-user absolute left-4
+                                  top-1/2 -translate-y-1/2
+                                  text-slate-400 text-sm"></i>
+
+                        <input
+                            type="text"
+                            name="username"
+                            id="username"
+                            placeholder="Enter username or email"
+                            autocomplete="username"
+                            required
+
+                            class="w-full pl-11 pr-4 py-3 rounded-xl
+                                   border border-slate-200
+                                   dark:border-slate-700
+                                   bg-slate-50 dark:bg-[#102f4a]
+                                   text-sm outline-none
+                                   focus:border-cyan-500
+                                   focus:ring-2 focus:ring-cyan-500/20
+                                   transition"
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- Password -->
+                <div class="mb-4">
+
+                    <label for="password"
+                           class="block text-sm font-semibold mb-2">
+
+                        Password
+
+                    </label>
+
+                    <div class="relative">
+
+                        <i class="fa-solid fa-lock absolute left-4
+                                  top-1/2 -translate-y-1/2
+                                  text-slate-400 text-sm"></i>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+
+                            class="w-full pl-11 pr-12 py-3 rounded-xl
+                                   border border-slate-200
+                                   dark:border-slate-700
+                                   bg-slate-50 dark:bg-[#102f4a]
+                                   text-sm outline-none
+                                   focus:border-cyan-500
+                                   focus:ring-2 focus:ring-cyan-500/20
+                                   transition"
+                        >
+
+                        <!-- Show / Hide Password -->
+                        <button
+                            type="button"
+                            id="toggle-password"
+                            class="absolute right-4 top-1/2
+                                   -translate-y-1/2
+                                   text-slate-400 hover:text-cyan-600">
+
+                            <i id="password-icon"
+                               class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between
+                            gap-3 mb-5">
+
+                    <label class="flex items-center gap-2
+                                  text-xs sm:text-sm text-slate-600
+                                  dark:text-slate-400">
+
+                        <input
+                            type="checkbox"
+                            name="remember_me"
+                            id="remember-me"
+                            class="w-4 h-4 accent-cyan-600">
+
+                        Remember me
+
+                    </label>
+
+                    <a href="{% url 'accounts:forgot_password' %}"
+                       class="text-xs sm:text-sm font-semibold
+                              text-cyan-600 hover:text-blue-600">
+
+                        Forgot Password?
+
+                    </a>
+
+                </div>
+
+                <!-- Login Button -->
+                <button
+                    type="submit"
+                    class="w-full py-3 rounded-xl
+                           bg-linear-to-r from-cyan-600 to-blue-600
+                           text-white text-sm font-bold
+                           shadow-lg shadow-cyan-500/20
+                           hover:opacity-90 hover:-translate-y-0.5
+                           transition">
+
+                    Sign In
+
+                    <i class="fa-solid fa-arrow-right ml-2"></i>
+
+                </button>
+
+            </form>
+
+            <!-- Register Link -->
+            <p class="text-center text-sm text-slate-500
+                      dark:text-slate-400 mt-5">
+
+                Don't have an account?
+
+                <a href="{% url 'accounts:teacher_application' %}"
+                   class="font-bold text-cyan-600 hover:text-blue-600">
+
+                    Create Account
+
+                </a>
+
+            </p>
+
+            <!-- Back to Home -->
+            <a href="/"
+               class="text-center text-xs sm:text-sm text-slate-500
+                      dark:text-slate-400 mt-4 hover:text-cyan-600">
+
+                <i class="fa-solid fa-arrow-left mr-2"></i>
+                Back to Home
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{% static 'accounts/js/login.js' %}"></script>
+
+</body>
+</html>

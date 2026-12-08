@@ -1,0 +1,374 @@
+ {% extends 'admin_panel/base.html' %}
+
+{% block title %}Applications | FAST Admin{% endblock %}
+
+{% block page_heading %}Applications{% endblock %}
+
+{% block content %}
+
+<div class="space-y-6">
+
+    
+    <!-- PAGE HEADER -->
+   
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+
+        <div>
+            <h1 class="text-2xl font-bold text-slate-800 dark:text-white">
+                Teacher Applications
+            </h1>
+
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Manage and review teacher applications.
+            </p>
+        </div>
+
+        <!-- Register Teacher Button -->
+        <a href="{% url 'admin_panel:register_teacher' %}"
+           class="inline-flex items-center justify-center gap-2
+                  rounded-xl bg-linear-to-r from-cyan-500 to-blue-600
+                  px-5 py-3 text-sm font-semibold text-white
+                  shadow-lg shadow-cyan-500/20 transition
+                  hover:-translate-y-0.5 hover:shadow-blue-500/30">
+
+            <i class="fa-solid fa-user-plus"></i>
+            Register Teacher
+
+        </a>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- STATISTICS CARDS -->
+    <!-- ================================= -->
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+        {% for item in stats %}
+
+        <div class="rounded-2xl border border-slate-200
+                    bg-white p-5 shadow-sm
+                    transition hover:-translate-y-1 hover:shadow-md
+                    dark:border-slate-700 dark:bg-[#0d2942]">
+
+            <div class="flex items-center justify-between gap-3">
+
+                <div class="min-w-0">
+
+                    <p class="wrap-break-word text-sm font-medium
+                              text-slate-500 dark:text-slate-400">
+
+                        {{ item.0 }}
+
+                    </p>
+
+                    <h2 class="mt-2 text-3xl font-bold
+                               text-slate-800 dark:text-white">
+
+                        --
+
+                    </h2>
+
+                </div>
+
+                <div class="flex h-12 w-12 shrink-0 items-center
+                            justify-center rounded-xl {{ item.2 }}">
+
+                    <i class="fa-solid {{ item.1 }} text-xl"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="rounded-xl border border-slate-200
+                    bg-white p-5 dark:border-slate-700
+                    dark:bg-[#0d2942]">
+
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+                No statistics available.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+   
+    <!-- APPLICATIONS MAIN CARD -->
+    
+
+    <div class="overflow-hidden rounded-2xl border border-slate-200
+                bg-white shadow-sm dark:border-slate-700
+                dark:bg-[#0d2942]">
+
+
+        <!-- CARD HEADER -->
+
+        <div class="border-b border-slate-200 p-5
+                    dark:border-slate-700">
+
+            <div>
+                <h2 class="text-lg font-bold text-slate-800 dark:text-white">
+                    All Applications
+                </h2>
+
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Review submitted teacher applications.
+                </p>
+            </div>
+
+        </div>
+
+
+     
+        <!-- SEARCH AND FILTERS -->
+       
+
+        <div class="space-y-4 border-b border-slate-200 p-5
+                    dark:border-slate-700">
+
+            <!-- Search -->
+            <div class="relative w-full">
+
+                <i class="fa-solid fa-magnifying-glass
+                          absolute left-4 top-1/2
+                          -translate-y-1/2 text-slate-400"></i>
+
+                <input
+                    type="text"
+                    id="applicationSearch"
+                    placeholder="Search applications..."
+                    autocomplete="off"
+                    class="w-full rounded-xl border border-slate-200
+                           bg-white py-3 pl-11 pr-4 text-sm
+                           text-slate-700 outline-none transition
+                           focus:border-cyan-500 focus:ring-2
+                           focus:ring-cyan-500/20
+                           dark:border-slate-700 dark:bg-[#06182a]
+                           dark:text-white
+                           dark:placeholder-slate-500">
+
+            </div>
+
+
+            <!-- Filters -->
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+
+                <select
+                    id="departmentFilter"
+                    class="w-full rounded-xl border border-slate-200
+                           bg-white px-4 py-3 text-sm text-slate-600
+                           outline-none transition
+                           focus:border-cyan-500
+                           dark:border-slate-700
+                           dark:bg-[#06182a] dark:text-slate-300">
+
+                    <option value="">All Departments</option>
+
+                </select>
+
+
+                <select
+                    id="statusFilter"
+                    class="w-full rounded-xl border border-slate-200
+                           bg-white px-4 py-3 text-sm text-slate-600
+                           outline-none transition
+                           focus:border-cyan-500
+                           dark:border-slate-700
+                           dark:bg-[#06182a] dark:text-slate-300">
+
+                    <option value="">All Statuses</option>
+
+                    <option value="pending">Waiting</option>
+
+                    <option value="approved">Approved</option>
+
+                    <option value="rejected">Rejected</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- DESKTOP TABLE -->
+        <!-- ================================= -->
+
+        <div class="hidden w-full overflow-x-auto md:block">
+
+            <table class="w-full min-w-237.5 text-left text-sm">
+
+                <thead class="bg-slate-50 text-xs uppercase
+                              tracking-wider text-slate-500
+                              dark:bg-[#102f4b]
+                              dark:text-slate-400">
+
+                    <tr>
+
+                        <th class="whitespace-nowrap px-5 py-4">
+                            Applicant
+                        </th>
+
+                        <th class="whitespace-nowrap px-5 py-4">
+                            Department
+                        </th>
+
+                        <th class="whitespace-nowrap px-5 py-4">
+                            Applied Date
+                        </th>
+
+                        <th class="whitespace-nowrap px-5 py-4">
+                            CV
+                        </th>
+
+                        <th class="whitespace-nowrap px-5 py-4">
+                            Status
+                        </th>
+
+                        <th class="whitespace-nowrap px-5 py-4 text-center">
+                            Actions
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100
+                              dark:divide-slate-700">
+
+                    <!-- Dynamic application rows will be added here -->
+
+                    <tr>
+
+                        <td colspan="7" class="px-5 py-16 text-center">
+
+                            <div class="flex flex-col items-center">
+
+                                <div class="mb-4 flex h-16 w-16
+                                            items-center justify-center
+                                            rounded-2xl bg-cyan-50
+                                            text-cyan-600
+                                            dark:bg-cyan-500/10
+                                            dark:text-cyan-400">
+
+                                    <i class="fa-solid fa-file-circle-check text-2xl"></i>
+
+                                </div>
+
+                                <h3 class="font-semibold
+                                           text-slate-700 dark:text-white">
+
+                                    No Applications Found
+
+                                </h3>
+
+                                <p class="mt-1 text-sm text-slate-500
+                                          dark:text-slate-400">
+
+                                    Applications will appear here when submitted.
+
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+         <!-- MOBILE TABLE -->
+
+        <div class="space-y-4 p-4 md:hidden">
+
+            <!-- Dynamic application cards will be added here -->
+
+            <div class="flex flex-col items-center py-10 text-center">
+
+                <div class="flex h-16 w-16 items-center
+                            justify-center rounded-2xl
+                            bg-cyan-50 text-cyan-600
+                            dark:bg-cyan-500/10
+                            dark:text-cyan-400">
+
+                    <i class="fa-solid fa-file-circle-check text-2xl"></i>
+
+                </div>
+
+                <h3 class="mt-4 font-semibold
+                           text-slate-700 dark:text-white">
+
+                    No Applications Found
+
+                </h3>
+
+                <p class="mt-1 max-w-xs text-sm
+                          text-slate-500 dark:text-slate-400">
+
+                    Applications will appear here when submitted.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- PAGINATION -->
+        <!-- ================================= -->
+
+        <div class="flex flex-col justify-between gap-3
+                    border-t border-slate-200 px-5 py-4
+                    dark:border-slate-700
+                    sm:flex-row sm:items-center">
+
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+                Showing applications
+            </p>
+
+            <div class="flex items-center gap-2">
+
+                <button
+                    disabled
+                    class="rounded-lg border border-slate-200
+                           px-4 py-2 text-sm text-slate-400
+                           opacity-50 dark:border-slate-700">
+
+                    Previous
+
+                </button>
+
+                <button
+                    disabled
+                    class="rounded-lg border border-slate-200
+                           px-4 py-2 text-sm text-slate-400
+                           opacity-50 dark:border-slate-700">
+
+                    Next
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

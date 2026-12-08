@@ -1,0 +1,340 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Add Subject | FAST{% endblock %}
+{% block page_heading %}Add Subject{% endblock %}
+
+{% block content %}
+
+<div class="mx-auto max-w-4xl space-y-6">
+
+    <!-- Page Header -->
+    <div>
+        <h2 class="text-2xl font-bold text-slate-800 dark:text-white">
+            Add New Subject
+        </h2>
+
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Enter the academic information to register a new subject.
+        </p>
+    </div>
+
+
+    <!-- Form Card -->
+    <div class="overflow-hidden rounded-2xl border border-slate-200
+                bg-white shadow-sm dark:border-slate-700
+                dark:bg-[#0d2942]">
+
+        <!-- Card Header -->
+        <div class="border-b border-slate-200 p-5 dark:border-slate-700">
+
+            <div class="flex items-center gap-3">
+
+                <div class="flex h-11 w-11 items-center justify-center
+                            rounded-xl bg-cyan-100 text-cyan-700
+                            dark:bg-cyan-900/40 dark:text-cyan-400">
+
+                    <i class="fa-solid fa-book text-lg"></i>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-slate-800 dark:text-white">
+                        Subject Information
+                    </h3>
+
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        All fields marked with * are required.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Form -->
+        <form method="POST" class="space-y-6 p-5 sm:p-7">
+
+            {% csrf_token %}
+
+            <!-- Basic Information -->
+            <div class="space-y-4">
+
+                <h4 class="text-sm font-bold uppercase tracking-wider
+                           text-cyan-700 dark:text-cyan-400">
+                    Basic Information
+                </h4>
+
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                    <!-- Subject Name -->
+                    <div class="sm:col-span-2">
+
+                        <label class="mb-2 block text-sm font-semibold
+                                      text-slate-700 dark:text-slate-300">
+                            Subject Name *
+                        </label>
+
+                        <input type="text"
+                               name="name"
+                               placeholder="e.g. Database Systems"
+                               required
+                               class="w-full rounded-xl border border-slate-200
+                                      bg-slate-50 px-4 py-3 text-sm
+                                      text-slate-800 outline-none transition
+                                      placeholder:text-slate-400
+                                      focus:border-cyan-500 focus:ring-2
+                                      focus:ring-cyan-500/20
+                                      dark:border-slate-600
+                                      dark:bg-[#102f4a] dark:text-white">
+
+                    </div>
+
+
+                    <!-- Subject Code -->
+                    <div>
+
+                        <label class="mb-2 block text-sm font-semibold
+                                      text-slate-700 dark:text-slate-300">
+                            Subject Code *
+                        </label>
+
+                        <input type="text"
+                               name="code"
+                               placeholder="e.g. CS-301"
+                               required
+                               class="w-full rounded-xl border border-slate-200
+                                      bg-slate-50 px-4 py-3 text-sm
+                                      text-slate-800 outline-none transition
+                                      placeholder:text-slate-400
+                                      focus:border-cyan-500 focus:ring-2
+                                      focus:ring-cyan-500/20
+                                      dark:border-slate-600
+                                      dark:bg-[#102f4a] dark:text-white">
+
+                    </div>
+
+
+                    <!-- Credit Hours -->
+                    <div>
+
+                        <label class="mb-2 block text-sm font-semibold
+                                      text-slate-700 dark:text-slate-300">
+                            Credit Hours *
+                        </label>
+
+                        <select name="credit_hours"
+                                required
+                                class="w-full rounded-xl border border-slate-200
+                                       bg-slate-50 px-4 py-3 text-sm
+                                       text-slate-700 outline-none
+                                       focus:border-cyan-500
+                                       dark:border-slate-600
+                                       dark:bg-[#102f4a] dark:text-white">
+
+                            <option value="">Select Credit Hours</option>
+                            <option value="1">1 Credit Hour</option>
+                            <option value="2">2 Credit Hours</option>
+                            <option value="3">3 Credit Hours</option>
+                            <option value="4">4 Credit Hours</option>
+                            <option value="5">5 Credit Hours</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Academic Information -->
+            <div class="space-y-4 border-t border-slate-200 pt-6
+                        dark:border-slate-700">
+
+                <h4 class="text-sm font-bold uppercase tracking-wider
+                           text-cyan-700 dark:text-cyan-400">
+                    Academic Information
+                </h4>
+
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                    <!-- Department -->
+                    <div>
+
+                        <label class="mb-2 block text-sm font-semibold
+                                      text-slate-700 dark:text-slate-300">
+                            Department *
+                        </label>
+
+                        <select name="department"
+                                required
+                                class="w-full rounded-xl border border-slate-200
+                                       bg-slate-50 px-4 py-3 text-sm
+                                       text-slate-700 outline-none
+                                       focus:border-cyan-500
+                                       dark:border-slate-600
+                                       dark:bg-[#102f4a] dark:text-white">
+
+                            <option value="">Select Department</option>
+
+                            {% for department in departments %}
+                                <option value="{{ department.id }}">
+                                    {{ department.name }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Batch -->
+                    <div>
+
+                        <label class="mb-2 block text-sm font-semibold
+                                      text-slate-700 dark:text-slate-300">
+                            Batch *
+                        </label>
+
+                        <select name="batch"
+                                required
+                                class="w-full rounded-xl border border-slate-200
+                                       bg-slate-50 px-4 py-3 text-sm
+                                       text-slate-700 outline-none
+                                       focus:border-cyan-500
+                                       dark:border-slate-600
+                                       dark:bg-[#102f4a] dark:text-white">
+
+                            <option value="">Select Batch</option>
+                            <option value="23to27">23to27</option>
+                            <option value="24to28">24to28</option>
+                            <option value="25to29">25to29</option>
+                            <option value="26to30">26to30</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Semester -->
+                    <div>
+
+                        <label class="mb-2 block text-sm font-semibold
+                                      text-slate-700 dark:text-slate-300">
+                            Semester *
+                        </label>
+
+                        <select name="semester"
+                                required
+                                class="w-full rounded-xl border border-slate-200
+                                       bg-slate-50 px-4 py-3 text-sm
+                                       text-slate-700 outline-none
+                                       focus:border-cyan-500
+                                       dark:border-slate-600
+                                       dark:bg-[#102f4a] dark:text-white">
+
+                            <option value="">Select Semester</option>
+
+                            {% for i in "12345678" %}
+                                <option value="{{ i }}">
+                                    Semester {{ i }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Subject Type -->
+                    <div>
+
+                        <label class="mb-2 block text-sm font-semibold
+                                      text-slate-700 dark:text-slate-300">
+                            Subject Type *
+                        </label>
+
+                        <select name="subject_type"
+                                required
+                                class="w-full rounded-xl border border-slate-200
+                                       bg-slate-50 px-4 py-3 text-sm
+                                       text-slate-700 outline-none
+                                       focus:border-cyan-500
+                                       dark:border-slate-600
+                                       dark:bg-[#102f4a] dark:text-white">
+
+                            <option value="">Select Subject Type</option>
+                            <option value="theory">Theory</option>
+                            <option value="lab">Lab</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Information Notice -->
+            <div class="flex gap-3 rounded-xl border border-cyan-200
+                        bg-cyan-50 p-4 dark:border-cyan-800
+                        dark:bg-cyan-950/30">
+
+                <i class="fa-solid fa-circle-info mt-0.5 text-cyan-600
+                          dark:text-cyan-400"></i>
+
+                <p class="text-xs leading-5 text-cyan-800
+                          dark:text-cyan-300">
+
+                    Adding a subject only creates its academic record.
+                    You can add its syllabus separately from the
+                    Subjects & Syllabus page.
+
+                </p>
+
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="flex flex-col-reverse gap-3 border-t
+                        border-slate-200 pt-6 sm:flex-row
+                        sm:justify-end dark:border-slate-700">
+
+                <a href="{% url 'admin_panel:subjects_syllabus' %}"
+                   class="inline-flex items-center justify-center gap-2
+                          rounded-xl border border-slate-300 px-6 py-3
+                          text-sm font-semibold text-slate-600
+                          transition hover:bg-slate-100
+                          dark:border-slate-600 dark:text-slate-300
+                          dark:hover:bg-slate-800">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Cancel
+
+                </a>
+
+
+                <button type="submit"
+                        class="inline-flex items-center justify-center gap-2
+                               rounded-xl bg-linear-to-r from-cyan-600
+                               to-blue-600 px-6 py-3 text-sm font-semibold
+                               text-white shadow-lg shadow-cyan-500/20
+                               transition hover:-translate-y-0.5">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add Subject
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

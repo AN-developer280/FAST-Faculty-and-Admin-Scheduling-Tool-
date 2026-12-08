@@ -1,0 +1,254 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Add Semester | FAST{% endblock %}
+
+{% block page_heading %}Add Semester{% endblock %}
+
+{% block content %}
+
+<div class="mx-auto max-w-4xl">
+
+    <!-- Header -->
+    <div class="mb-7">
+
+        <a href="{% url 'admin_panel:semesters' %}"
+           class="mb-4 inline-flex items-center gap-2 text-sm
+                  font-medium text-slate-500 transition
+                  hover:text-cyan-600 dark:text-slate-400">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Semesters
+
+        </a>
+
+        <h2 class="text-2xl font-bold text-slate-800 dark:text-white">
+            Create New Semester
+        </h2>
+
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Add a semester and associate it with an academic batch.
+        </p>
+
+    </div>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="rounded-2xl border border-slate-200
+                    bg-white shadow-sm dark:border-slate-700
+                    dark:bg-[#0d2942]">
+
+            <!-- Form Heading -->
+            <div class="border-b border-slate-200 p-5
+                        dark:border-slate-700">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="flex h-11 w-11 items-center justify-center
+                                rounded-xl bg-cyan-100 text-cyan-700
+                                dark:bg-cyan-900/40 dark:text-cyan-300">
+
+                        <i class="fa-solid fa-calendar-plus text-lg"></i>
+
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-slate-800 dark:text-white">
+                            Semester Information
+                        </h3>
+
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Enter semester details below.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Form Fields -->
+            <div class="grid grid-cols-1 gap-5 p-5 md:grid-cols-2">
+
+                <!-- Semester -->
+                <div>
+                    <label class="mb-2 block text-sm font-semibold
+                                  text-slate-700 dark:text-slate-300">
+
+                        Semester Number
+                        <span class="text-red-500">*</span>
+
+                    </label>
+
+                    <select name="name" required
+                            class="w-full rounded-xl border border-slate-200
+                                   bg-slate-50 px-4 py-3 text-sm outline-none
+                                   focus:border-cyan-500 dark:border-slate-600
+                                   dark:bg-[#102f4b] dark:text-white">
+
+                        <option value="">Select Semester</option>
+                        <option value="Semester 1">Semester 1</option>
+                        <option value="Semester 2">Semester 2</option>
+                        <option value="Semester 3">Semester 3</option>
+                        <option value="Semester 4">Semester 4</option>
+                        <option value="Semester 5">Semester 5</option>
+                        <option value="Semester 6">Semester 6</option>
+                        <option value="Semester 7">Semester 7</option>
+                        <option value="Semester 8">Semester 8</option>
+
+                    </select>
+                </div>
+
+
+                <!-- Batch -->
+                <div>
+                    <label class="mb-2 block text-sm font-semibold
+                                  text-slate-700 dark:text-slate-300">
+
+                        Batch
+                        <span class="text-red-500">*</span>
+
+                    </label>
+
+                    <input type="text" name="batch"
+                           placeholder="e.g. 23-27"
+                           required
+                           class="w-full rounded-xl border border-slate-200
+                                  bg-slate-50 px-4 py-3 text-sm outline-none
+                                  focus:border-cyan-500 dark:border-slate-600
+                                  dark:bg-[#102f4b] dark:text-white">
+
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                        Enter the batch in university format, e.g. 23-27.
+                    </p>
+                </div>
+
+
+                <!-- Start Date -->
+                <div>
+                    <label class="mb-2 block text-sm font-semibold
+                                  text-slate-700 dark:text-slate-300">
+
+                        Start Date
+                        <span class="text-red-500">*</span>
+
+                    </label>
+
+                    <input type="date" name="start_date" required
+                           class="w-full rounded-xl border border-slate-200
+                                  bg-slate-50 px-4 py-3 text-sm outline-none
+                                  focus:border-cyan-500 dark:border-slate-600
+                                  dark:bg-[#102f4b] dark:text-white">
+                </div>
+
+
+                <!-- End Date -->
+                <div>
+                    <label class="mb-2 block text-sm font-semibold
+                                  text-slate-700 dark:text-slate-300">
+
+                        End Date
+                        <span class="text-red-500">*</span>
+
+                    </label>
+
+                    <input type="date" name="end_date" required
+                           class="w-full rounded-xl border border-slate-200
+                                  bg-slate-50 px-4 py-3 text-sm outline-none
+                                  focus:border-cyan-500 dark:border-slate-600
+                                  dark:bg-[#102f4b] dark:text-white">
+                </div>
+
+
+                <!-- Status -->
+                <div class="md:col-span-2">
+
+                    <label class="mb-2 block text-sm font-semibold
+                                  text-slate-700 dark:text-slate-300">
+
+                        Semester Status
+                        <span class="text-red-500">*</span>
+
+                    </label>
+
+                    <select name="status" required
+                            class="w-full rounded-xl border border-slate-200
+                                   bg-slate-50 px-4 py-3 text-sm outline-none
+                                   focus:border-cyan-500 dark:border-slate-600
+                                   dark:bg-[#102f4b] dark:text-white">
+
+                        <option value="">Select Status</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Note -->
+            <div class="mx-5 mb-5 rounded-xl border border-blue-200
+                        bg-blue-50 p-4 dark:border-blue-900
+                        dark:bg-blue-950/30">
+
+                <div class="flex items-start gap-3">
+
+                    <i class="fa-solid fa-circle-info mt-1
+                              text-blue-600 dark:text-blue-400"></i>
+
+                    <p class="text-sm leading-6 text-blue-800
+                              dark:text-blue-200">
+
+                        Make sure the selected batch and semester dates
+                        match the university academic schedule.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="flex flex-col-reverse justify-end gap-3
+                        border-t border-slate-200 p-5 sm:flex-row
+                        dark:border-slate-700">
+
+                <a href="{% url 'admin_panel:semesters' %}"
+                   class="rounded-xl border border-slate-200 px-6 py-3
+                          text-center text-sm font-semibold text-slate-600
+                          transition hover:bg-slate-50
+                          dark:border-slate-600 dark:text-slate-300
+                          dark:hover:bg-slate-800">
+
+                    Cancel
+
+                </a>
+
+
+                <button type="submit"
+                        class="inline-flex items-center justify-center
+                               gap-2 rounded-xl bg-linear-to-r
+                               from-cyan-600 to-blue-600 px-6 py-3
+                               text-sm font-semibold text-white
+                               shadow-md transition hover:opacity-90">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Create Semester
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

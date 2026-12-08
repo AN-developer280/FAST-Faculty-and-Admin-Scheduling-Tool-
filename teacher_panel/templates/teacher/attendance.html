@@ -1,0 +1,461 @@
+{% extends 'teacher/base.html' %}
+{% load static %}
+
+{% block title %}Attendance | FAST Teacher Portal{% endblock %}
+{% block page_heading %}Attendance{% endblock %}
+
+{% block content %}
+
+<!-- Page Heading -->
+<div class="mb-6">
+    <h2 class="text-2xl font-bold text-slate-800 dark:text-white">
+        Attendance
+    </h2>
+
+    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+        Mark and manage attendance for your scheduled lectures.
+    </p>
+</div>
+
+
+{% if subjects %}
+
+<!-- Subject Selection -->
+<div class="mb-5 rounded-2xl border border-slate-200
+            bg-white p-5 shadow-sm
+            dark:border-slate-700 dark:bg-[#0d2942]">
+
+    <label for="attendance-subject"
+           class="mb-2 block text-sm font-semibold
+                  text-slate-700 dark:text-slate-300">
+
+        Select Subject
+
+    </label>
+
+    <select id="attendance-subject"
+            class="w-full rounded-xl border border-slate-200
+                   bg-slate-50 px-4 py-3 text-sm text-slate-800
+                   outline-none focus:border-cyan-500
+                   dark:border-slate-700 dark:bg-[#102f4a]
+                   dark:text-white">
+
+        {% for subject in subjects %}
+
+        <option value="{{ subject.id }}"
+                data-name="{{ subject.name }}"
+                {% if selected_subject == subject.id %}selected{% endif %}>
+
+            {{ subject.name }}
+            ({{ subject.department }} · Sem {{ subject.semester }})
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+</div>
+
+
+<!-- Lecture Gate Message -->
+{% if attendance_gate %}
+
+<div class="mb-5 flex items-start gap-3 rounded-xl
+            border border-orange-200 bg-orange-50 p-4
+            dark:border-orange-500/20 dark:bg-orange-500/10">
+
+    <i class="fa-solid fa-clock mt-0.5 text-orange-600
+              dark:text-orange-400"></i>
+
+    <p class="text-sm text-orange-700 dark:text-orange-400">
+        {{ attendance_gate }}
+    </p>
+
+</div>
+
+{% endif %}
+
+
+<!-- Attendance Card -->
+<div class="rounded-2xl border border-slate-200
+            bg-white p-5 shadow-sm
+            dark:border-slate-700 dark:bg-[#0d2942]">
+
+    <!-- Card Heading -->
+    <div class="mb-4">
+
+        <h3 class="font-bold text-slate-800 dark:text-white">
+            Mark Attendance
+        </h3>
+
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Everyone starts as Present. Un-tick a student to mark
+            Absent, or tick Leave for a student on leave.
+        </p>
+
+    </div>
+
+
+    <!-- Attendance Counters -->
+    <div class="mb-5 flex flex-wrap gap-2">
+
+        <span class="inline-flex items-center gap-2 rounded-lg
+                     bg-emerald-50 px-3 py-2 text-xs font-semibold
+                     text-emerald-700 dark:bg-emerald-500/10
+                     dark:text-emerald-400">
+
+            <i class="fa-solid fa-check-circle"></i>
+            <span id="present-count">0</span> Present
+
+        </span>
+
+
+        <span class="inline-flex items-center gap-2 rounded-lg
+                     bg-red-50 px-3 py-2 text-xs font-semibold
+                     text-red-700 dark:bg-red-500/10
+                     dark:text-red-400">
+
+            <i class="fa-solid fa-circle-xmark"></i>
+            <span id="absent-count">0</span> Absent
+
+        </span>
+
+
+        <span class="inline-flex items-center gap-2 rounded-lg
+                     bg-orange-50 px-3 py-2 text-xs font-semibold
+                     text-orange-700 dark:bg-orange-500/10
+                     dark:text-orange-400">
+
+            <i class="fa-solid fa-calendar-check"></i>
+            <span id="leave-count">0</span> Leave
+
+        </span>
+
+    </div>
+
+
+    <!-- Student List -->
+    <div id="student-list" class="space-y-2">
+
+        {% for student in students %}
+
+        <div class="attendance-row flex flex-col gap-3
+                    rounded-xl border border-slate-200
+                    bg-slate-50 p-4 transition
+                    dark:border-slate-700 dark:bg-[#102f4a]
+                    sm:flex-row sm:items-center sm:justify-between"
+
+             data-student="{{ student.id }}"
+             data-name="{{ student.name }}"
+             data-leave-reason="{{ student.leave_reason|default:'' }}">
+
+            <div class="flex min-w-0 items-center gap-3">
+
+                <!-- Present Checkbox -->
+                <input type="checkbox"
+                       class="present-checkbox h-5 w-5
+                              shrink-0 cursor-pointer
+                              accent-emerald-600"
+                       checked>
+
+                <div class="min-w-0">
+
+                    <p class="student-name font-semibold
+                              text-slate-800 dark:text-white">
+
+                        {{ student.name }}
+
+                    </p>
+
+                    {% if student.leave_reason %}
+
+                    <p class="mt-1 text-xs text-orange-600
+                              dark:text-orange-400">
+
+                        Approved leave: {{ student.leave_reason }}
+
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="flex flex-wrap items-center gap-3">
+
+                <!-- Status -->
+                <span class="attendance-status rounded-lg
+                             bg-emerald-100 px-3 py-2
+                             text-xs font-semibold text-emerald-700
+                             dark:bg-emerald-500/10
+                             dark:text-emerald-400">
+
+                    Present
+
+                </span>
+
+
+                <!-- Leave Checkbox -->
+                <label class="inline-flex cursor-pointer
+                              items-center gap-2 text-sm
+                              font-medium text-slate-600
+                              dark:text-slate-300">
+
+                    <input type="checkbox"
+                           class="leave-checkbox h-4 w-4
+                                  cursor-pointer accent-orange-500">
+
+                    Leave
+
+                </label>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="rounded-xl border border-dashed
+                    border-slate-300 p-10 text-center
+                    dark:border-slate-700">
+
+            <i class="fa-solid fa-users mb-3 text-3xl
+                      text-slate-400"></i>
+
+            <h4 class="font-semibold text-slate-700 dark:text-white">
+                No Students Found
+            </h4>
+
+            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                Student records will appear here when connected
+                to the selected subject.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Submit Button -->
+    {% if students %}
+
+    <div class="mt-5 border-t border-slate-200 pt-5
+                dark:border-slate-700">
+
+        <button type="button"
+                id="submit-attendance"
+                {% if attendance_gate %}disabled{% endif %}
+                class="rounded-xl bg-cyan-600 px-6 py-3
+                       text-sm font-semibold text-white
+                       transition hover:bg-cyan-700
+                       disabled:cursor-not-allowed
+                       disabled:opacity-40">
+
+            Submit
+
+            <i class="fa-solid fa-arrow-right ml-2"></i>
+
+        </button>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- Confirmation Section -->
+<div id="confirmation-card"
+     class="mt-5 hidden rounded-2xl border border-cyan-200
+            bg-cyan-50 p-5 dark:border-cyan-500/20
+            dark:bg-cyan-500/10">
+
+    <h3 class="font-bold text-slate-800 dark:text-white">
+        Confirm Attendance
+    </h3>
+
+    <p id="confirmation-summary"
+       class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+    </p>
+
+    <div class="mt-5 flex flex-wrap gap-3">
+
+        <button type="button"
+                id="confirm-attendance"
+                class="rounded-xl bg-cyan-600 px-5 py-3
+                       text-sm font-semibold text-white
+                       hover:bg-cyan-700">
+
+            <i class="fa-solid fa-check mr-1"></i>
+            Confirm
+
+        </button>
+
+
+        <button type="button"
+                id="edit-attendance"
+                class="rounded-xl border border-slate-300
+                       bg-white px-5 py-3 text-sm font-semibold
+                       text-slate-700 hover:bg-slate-50
+                       dark:border-slate-600 dark:bg-[#102f4a]
+                       dark:text-slate-300">
+
+            Edit
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Saved Records -->
+<div class="mt-8">
+
+    <div class="mb-4">
+        <h3 class="text-lg font-bold text-slate-800 dark:text-white">
+            Saved Records
+        </h3>
+
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Your latest attendance submissions.
+        </p>
+    </div>
+
+
+    <div id="saved-records" class="space-y-3">
+
+        {% for record in saved_records %}
+
+        <div class="rounded-2xl border border-slate-200
+                    bg-white p-5 shadow-sm
+                    dark:border-slate-700 dark:bg-[#0d2942]">
+
+            <div class="flex flex-col justify-between gap-3
+                        sm:flex-row sm:items-center">
+
+                <div>
+
+                    <h4 class="font-bold text-slate-800 dark:text-white">
+                        {{ record.date }} · {{ record.subject }}
+                    </h4>
+
+                    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+
+                        {{ record.present }} Present,
+                        {{ record.leave }} Leave,
+                        {{ record.absent }} Absent
+
+                    </p>
+
+                    {% if record.absent_names %}
+
+                    <p class="mt-2 text-xs text-red-500">
+                        Absent: {{ record.absent_names|join:", " }}
+                    </p>
+
+                    {% endif %}
+
+                    {% if record.leave_names %}
+
+                    <p class="mt-1 text-xs text-orange-500">
+                        Leave: {{ record.leave_names|join:", " }}
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+                <span class="rounded-lg bg-emerald-50 px-3 py-2
+                             text-xs font-semibold text-emerald-700
+                             dark:bg-emerald-500/10
+                             dark:text-emerald-400">
+
+                    <i class="fa-solid fa-check mr-1"></i>
+                    Submitted
+
+                </span>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div id="no-records"
+             class="rounded-2xl border border-dashed
+                    border-slate-300 bg-white p-8 text-center
+                    dark:border-slate-700 dark:bg-[#0d2942]">
+
+            <i class="fa-regular fa-folder-open mb-3
+                      text-2xl text-slate-400"></i>
+
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+                No records yet.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+{% else %}
+
+<!-- No Subjects -->
+<div class="rounded-2xl border border-dashed
+            border-slate-300 bg-white p-12 text-center
+            dark:border-slate-700 dark:bg-[#0d2942]">
+
+    <div class="mx-auto mb-5 flex h-16 w-16
+                items-center justify-center rounded-2xl
+                bg-cyan-50 text-cyan-600
+                dark:bg-cyan-500/10 dark:text-cyan-400">
+
+        <i class="fa-solid fa-clipboard-user text-2xl"></i>
+
+    </div>
+
+    <h3 class="text-lg font-bold text-slate-800 dark:text-white">
+        No Subjects Yet
+    </h3>
+
+    <p class="mx-auto mt-2 max-w-md text-sm leading-6
+              text-slate-500 dark:text-slate-400">
+
+        Choose subjects from your Department page before
+        marking student attendance.
+
+    </p>
+
+    <a href="{% url 'teacher:department' %}"
+       class="mt-5 inline-flex items-center gap-2
+              rounded-xl bg-cyan-600 px-5 py-3
+              text-sm font-semibold text-white
+              hover:bg-cyan-700">
+
+        <i class="fa-solid fa-book-open"></i>
+        Go to Department
+
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+
+{% block page_js %}
+
+<script src="{% static 'teacher/js/attendance.js' %}"></script>
+
+{% endblock %}

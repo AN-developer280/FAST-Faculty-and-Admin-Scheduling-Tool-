@@ -1,0 +1,452 @@
+{% extends 'admin_panel/base.html' %}
+{% load static %}
+
+{% block title %}Register Teacher | FAST{% endblock %}
+{% block page_heading %}Register Teacher{% endblock %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto space-y-6">
+
+    <!-- Page Heading -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+        <div>
+            <div class="flex items-center gap-3">
+                <div class="h-12 w-12 rounded-2xl bg-linear-to-br from-cyan-500 to-blue-600
+                            flex items-center justify-center text-white shadow-lg">
+                    <i class="fa-solid fa-user-plus text-xl"></i>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800 dark:text-white">
+                        Register New Teacher
+                    </h2>
+
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        Add a new teacher to the FAST faculty system.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <a href="{% url 'admin_panel:teachers' %}"
+           class="inline-flex items-center justify-center gap-2 rounded-xl
+                  border border-slate-200 bg-white px-4 py-2.5
+                  text-sm font-semibold text-slate-600 hover:bg-slate-50
+                  dark:bg-[#102f4a] dark:border-slate-700
+                  dark:text-slate-300 dark:hover:bg-slate-700 transition">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Teachers
+
+        </a>
+
+    </div>
+
+
+    <!-- Information Notice -->
+    <div class="flex items-start gap-3 rounded-2xl border border-cyan-200
+                bg-cyan-50 p-4 dark:bg-cyan-950/30 dark:border-cyan-900">
+
+        <i class="fa-solid fa-circle-info text-cyan-600 dark:text-cyan-400 mt-0.5"></i>
+
+        <div>
+            <h3 class="text-sm font-bold text-cyan-800 dark:text-cyan-300">
+                Admin Registration
+            </h3>
+
+            <p class="text-xs leading-5 text-cyan-700 dark:text-cyan-400 mt-1">
+                Enter the teacher's information carefully. The teacher's
+                account setup can be completed through a secure invitation.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- Main Form Card -->
+    <div class="overflow-hidden rounded-3xl border border-slate-200
+                bg-white shadow-lg shadow-slate-200/50
+                dark:bg-[#0d2942] dark:border-slate-700
+                dark:shadow-black/20">
+
+        <!-- Card Header -->
+        <div class="bg-linear-to-r from-cyan-700 to-blue-700
+                    px-6 sm:px-8 py-6 text-white">
+
+            <div class="flex items-center gap-3">
+
+                <div class="h-11 w-11 rounded-xl bg-white/15
+                            flex items-center justify-center">
+
+                    <i class="fa-solid fa-id-card text-xl"></i>
+
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-lg">
+                        Teacher Information
+                    </h3>
+
+                    <p class="text-xs text-white/75 mt-1">
+                        Complete all required fields
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Form -->
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="p-5 sm:p-8 space-y-9">
+
+            {% csrf_token %}
+
+
+            <!-- Personal Information -->
+            <section>
+
+                <div class="flex items-center gap-3 mb-6">
+
+                    <div class="h-10 w-10 rounded-xl bg-cyan-100
+                                text-cyan-700 flex items-center justify-center
+                                dark:bg-cyan-950/60 dark:text-cyan-400">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-lg text-[#075985]
+                                   dark:text-cyan-400">
+                            Personal Information
+                        </h3>
+
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Teacher's basic contact details
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="grid sm:grid-cols-2 gap-5">
+
+                    <!-- Full Name -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Full Name <span class="text-red-500">*</span>
+                        </label>
+
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-4 top-1/2
+                                      -translate-y-1/2 text-slate-400 text-sm"></i>
+
+                            <input type="text" name="full_name"
+                                   placeholder="Enter full name" required
+                                   class="w-full rounded-xl border border-slate-200
+                                          bg-slate-50 py-3 pl-11 pr-4 text-sm
+                                          outline-none focus:border-cyan-500
+                                          focus:ring-2 focus:ring-cyan-500/10
+                                          dark:bg-[#102f4a] dark:border-slate-700
+                                          dark:text-white">
+                        </div>
+                    </div>
+
+
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Email Address <span class="text-red-500">*</span>
+                        </label>
+
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-4 top-1/2
+                                      -translate-y-1/2 text-slate-400 text-sm"></i>
+
+                            <input type="email" name="email"
+                                   placeholder="example@email.com" required
+                                   class="w-full rounded-xl border border-slate-200
+                                          bg-slate-50 py-3 pl-11 pr-4 text-sm
+                                          outline-none focus:border-cyan-500
+                                          focus:ring-2 focus:ring-cyan-500/10
+                                          dark:bg-[#102f4a] dark:border-slate-700
+                                          dark:text-white">
+                        </div>
+                    </div>
+
+
+                    <!-- Phone -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Phone Number <span class="text-red-500">*</span>
+                        </label>
+
+                        <div class="relative">
+                            <i class="fa-solid fa-phone absolute left-4 top-1/2
+                                      -translate-y-1/2 text-slate-400 text-sm"></i>
+
+                            <input type="tel" name="phone"
+                                   placeholder="Enter phone number" required
+                                   class="w-full rounded-xl border border-slate-200
+                                          bg-slate-50 py-3 pl-11 pr-4 text-sm
+                                          outline-none focus:border-cyan-500
+                                          focus:ring-2 focus:ring-cyan-500/10
+                                          dark:bg-[#102f4a] dark:border-slate-700
+                                          dark:text-white">
+                        </div>
+                    </div>
+
+
+                    <!-- Address -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Address <span class="text-red-500">*</span>
+                        </label>
+
+                        <div class="relative">
+                            <i class="fa-solid fa-location-dot absolute left-4 top-1/2
+                                      -translate-y-1/2 text-slate-400 text-sm"></i>
+
+                            <input type="text" name="address"
+                                   placeholder="Enter address" required
+                                   class="w-full rounded-xl border border-slate-200
+                                          bg-slate-50 py-3 pl-11 pr-4 text-sm
+                                          outline-none focus:border-cyan-500
+                                          focus:ring-2 focus:ring-cyan-500/10
+                                          dark:bg-[#102f4a] dark:border-slate-700
+                                          dark:text-white">
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="border-t border-slate-100 dark:border-slate-700"></div>
+
+
+            <!-- Academic Information -->
+            <section>
+
+                <div class="flex items-center gap-3 mb-6">
+
+                    <div class="h-10 w-10 rounded-xl bg-blue-100
+                                text-blue-700 flex items-center justify-center
+                                dark:bg-blue-950/60 dark:text-blue-400">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-lg text-[#075985]
+                                   dark:text-cyan-400">
+                            Academic Information
+                        </h3>
+
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Qualifications and professional details
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="grid sm:grid-cols-2 gap-5">
+
+                    <!-- Qualification -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Highest Qualification <span class="text-red-500">*</span>
+                        </label>
+
+                        <input type="text" name="qualification"
+                               placeholder="e.g. MS Computer Science" required
+                               class="w-full rounded-xl border border-slate-200
+                                      bg-slate-50 px-4 py-3 text-sm outline-none
+                                      focus:border-cyan-500 focus:ring-2
+                                      focus:ring-cyan-500/10 dark:bg-[#102f4a]
+                                      dark:border-slate-700 dark:text-white">
+                    </div>
+
+
+                    <!-- Specialization -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Specialization <span class="text-red-500">*</span>
+                        </label>
+
+                        <input type="text" name="specialization"
+                               placeholder="Subject specialization" required
+                               class="w-full rounded-xl border border-slate-200
+                                      bg-slate-50 px-4 py-3 text-sm outline-none
+                                      focus:border-cyan-500 focus:ring-2
+                                      focus:ring-cyan-500/10 dark:bg-[#102f4a]
+                                      dark:border-slate-700 dark:text-white">
+                    </div>
+
+
+                    <!-- Department -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Department <span class="text-red-500">*</span>
+                        </label>
+
+                        <div class="relative">
+                            <i class="fa-solid fa-building absolute left-4 top-1/2
+                                      -translate-y-1/2 text-slate-400 text-sm"></i>
+
+                            <input type="text" name="department"
+                                   placeholder="Enter department" required
+                                   class="w-full rounded-xl border border-slate-200
+                                          bg-slate-50 py-3 pl-11 pr-4 text-sm
+                                          outline-none focus:border-cyan-500
+                                          dark:bg-[#102f4a] dark:border-slate-700
+                                          dark:text-white">
+                        </div>
+                    </div>
+
+
+                    <!-- Experience -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Teaching Experience <span class="text-red-500">*</span>
+                        </label>
+
+                        <div class="relative">
+                            <i class="fa-solid fa-briefcase absolute left-4 top-1/2
+                                      -translate-y-1/2 text-slate-400 text-sm"></i>
+
+                            <input type="text" name="experience"
+                                   placeholder="e.g. 2 years" required
+                                   class="w-full rounded-xl border border-slate-200
+                                          bg-slate-50 py-3 pl-11 pr-4 text-sm
+                                          outline-none focus:border-cyan-500
+                                          dark:bg-[#102f4a] dark:border-slate-700
+                                          dark:text-white">
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="border-t border-slate-100 dark:border-slate-700"></div>
+
+
+            <!-- CV Upload -->
+            <section>
+
+                <div class="flex items-center gap-3 mb-5">
+
+                    <div class="h-10 w-10 rounded-xl bg-orange-100
+                                text-orange-600 flex items-center justify-center
+                                dark:bg-orange-950/40 dark:text-orange-400">
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-lg text-[#075985]
+                                   dark:text-cyan-400">
+                            Teacher CV
+                        </h3>
+
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Upload the teacher's latest CV
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <label for="teacher-cv"
+                       class="group flex flex-col items-center justify-center
+                              rounded-2xl border-2 border-dashed border-cyan-300
+                              bg-cyan-50/60 p-8 cursor-pointer
+                              hover:border-cyan-500 hover:bg-cyan-50
+                              dark:border-slate-600 dark:bg-[#102f4a]
+                              dark:hover:border-cyan-500 transition">
+
+                    <div class="h-14 w-14 rounded-2xl bg-white text-cyan-600
+                                shadow-sm flex items-center justify-center mb-4
+                                dark:bg-[#0d2942]">
+
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl
+                                  group-hover:scale-110 transition"></i>
+
+                    </div>
+
+                    <span class="font-bold text-sm">
+                        Click to upload teacher CV
+                    </span>
+
+                    <span class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                        PDF format only
+                    </span>
+
+                    <input type="file" name="cv" id="teacher-cv"
+                           accept=".pdf,application/pdf"
+                           required class="hidden">
+
+                </label>
+
+                <p id="teacher-file-name"
+                   class="text-sm text-cyan-600 dark:text-cyan-400 mt-3 text-center">
+                </p>
+
+            </section>
+
+
+            <!-- Form Actions -->
+            <div class="flex flex-col-reverse sm:flex-row gap-3 pt-3">
+
+                <a href="{% url 'admin_panel:teachers' %}"
+                   class="flex-1 rounded-xl border border-slate-200
+                          bg-white py-3.5 text-center text-sm font-bold
+                          text-slate-600 hover:bg-slate-50 transition
+                          dark:bg-[#102f4a] dark:border-slate-700
+                          dark:text-slate-300 dark:hover:bg-slate-700">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="flex-1 group rounded-xl bg-linear-to-r
+                               from-cyan-600 to-blue-600 py-3.5
+                               text-sm font-bold text-white shadow-lg
+                               shadow-cyan-500/20 hover:shadow-xl
+                               hover:-translate-y-0.5 transition">
+
+                    <i class="fa-solid fa-user-plus mr-2"></i>
+                    Register Teacher
+
+                </button>
+
+            </div>
+
+
+            <p class="text-center text-xs text-slate-500 dark:text-slate-400">
+                <i class="fa-solid fa-shield-halved mr-1"></i>
+                Teacher information is managed by FAST administration.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+ <script src="{% static 'admin_panel/js/register_teacher.js' %}"></script>
+
+{% endblock %}

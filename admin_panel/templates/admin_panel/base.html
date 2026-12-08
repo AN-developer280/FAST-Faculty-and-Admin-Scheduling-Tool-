@@ -1,0 +1,498 @@
+ {% load static %}
+{% load tailwind_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}FAST Admin Panel{% endblock %}</title>
+
+    {% tailwind_css %}
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+ {% load static %}
+
+{% comment %} <link rel="stylesheet" href="{% static 'css/styles.css' %}"> {% endcomment %}
+    <!-- Theme Initialization -->
+    <script>
+        const savedTheme = localStorage.getItem("fast-theme");
+
+        const systemDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+        ).matches;
+
+        if (savedTheme === "dark" || (!savedTheme && systemDark)) {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+    <style>html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.glass-card {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+    background: #0891b2;
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    height: 5px;
+    width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #0891b2;
+    border-radius: 10px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: #5b7a8c;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.sidebar-link:hover {
+    background: linear-gradient(90deg, #cffafe, #dbeafe);
+    color: #0369a1;
+    transform: translateX(4px);
+}
+
+.dark .sidebar-link {
+    color: #a9c3d4;
+}
+
+.dark .sidebar-link:hover {
+    background: linear-gradient(90deg, #123c53, #173b65);
+    color: #67e8f9;
+}</style>
+
+     
+
+    {% block page_css %}{% endblock %}
+</head>
+
+<body class="min-h-screen bg-[#e9f7fb] text-[#0e2a3a]
+             transition-colors duration-300
+             dark:bg-[#06182a] dark:text-[#e3f4fb]">
+
+    <!-- Mobile Overlay -->
+    <div id="sidebarOverlay"
+         class="fixed inset-0 z-40 hidden bg-slate-950/50 backdrop-blur-sm lg:hidden">
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed left-0 top-0 z-50 flex h-screen w-72
+        -translate-x-full flex-col
+        border-r border-cyan-100 bg-white
+        shadow-xl transition-transform duration-300
+        dark:border-slate-700 dark:bg-[#0b2238]
+        lg:translate-x-0">
+
+        <!-- Logo -->
+        <div class="flex h-20 items-center justify-between border-b
+                    border-cyan-100 px-6
+                    dark:border-slate-700">
+
+            <a href="#" class="flex items-center gap-3">
+
+                <div class="flex h-11 w-11 items-center justify-center
+                            rounded-xl bg-linear-to-br from-cyan-500 to-blue-600
+                            text-xl text-white shadow-lg shadow-cyan-500/30">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-wide text-[#075985]
+                               dark:text-cyan-300">
+                        FAST
+                    </h1>
+
+                    <p class="text-[10px] font-semibold uppercase tracking-[2px]
+                              text-slate-500 dark:text-slate-400">
+                        Admin Portal
+                    </p>
+                </div>
+            </a>
+
+            <!-- Mobile Close -->
+            <button id="closeSidebar"
+                    class="text-xl text-slate-500 hover:text-red-500 lg:hidden">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+  <!-- Navigation -->
+<nav class="sidebar-scroll flex-1 space-y-1 overflow-y-auto px-4 py-6">
+
+    <!-- 1. Main Menu -->
+    <p class="mb-3 px-3 text-xs font-bold uppercase tracking-widest text-slate-400">
+        Main Menu
+    </p>
+
+    <a href="{% url 'admin_panel:admin_dashboard' %}" class="sidebar-link active-link">
+        <i class="fa-solid fa-gauge-high w-5"></i>
+        Dashboard
+    </a>
+
+    <a href="{% url 'admin_panel:live_classes' %}" class="sidebar-link">
+        <i class="fa-solid fa-video w-5"></i>
+        Live Classes
+    </a>
+
+
+    <!-- 2. University Management -->
+    <p class="mb-3 mt-7 px-3 text-xs font-bold uppercase tracking-widest text-slate-400">
+        University Management
+    </p>
+
+    <a href="{% url 'admin_panel:applications' %}" class="sidebar-link">
+        <i class="fa-solid fa-file-circle-check w-5"></i>
+        Applications
+    </a>
+
+    <a href="{% url 'admin_panel:teachers' %}" class="sidebar-link">
+        <i class="fa-solid fa-chalkboard-user w-5"></i>
+        Teachers
+    </a>
+
+    <a href="{% url 'admin_panel:teacher_dashboard' %}" class="sidebar-link">
+        <i class="fa-solid fa-table-columns w-5"></i>
+        Teacher Dashboards
+    </a>
+
+   
+
+    <a href="{% url 'admin_panel:students' %}" class="sidebar-link">
+        <i class="fa-solid fa-user-graduate w-5"></i>
+        Students
+    </a>
+
+
+    <!-- 3. Academic Management -->
+    <p class="mb-3 mt-7 px-3 text-xs font-bold uppercase tracking-widest text-slate-400">
+        Academic Management
+    </p>
+
+    <a href="{% url 'admin_panel:semesters' %}" class="sidebar-link">
+        <i class="fa-solid fa-calendar-days w-5"></i>
+        Semesters
+    </a>
+
+    <a href= "{% url 'admin_panel:subjects_syllabus' %}" class="sidebar-link">
+        <i class="fa-solid fa-book-open w-5"></i>
+        Subjects & Syllabus
+    </a>
+
+    <a href="{% url 'admin_panel:subject_assignment' %}" class="sidebar-link">
+        <i class="fa-solid fa-book-bookmark w-5"></i>
+        Subject Assignment
+    </a>
+
+    <a href="{% url 'admin_panel:timetables' %}" class="sidebar-link">
+        <i class="fa-solid fa-calendar-check w-5"></i>
+        Timetable
+    </a>
+
+    <a href="{% url 'admin_panel:timings_ai' %}" class="sidebar-link">
+        <i class="fa-solid fa-clock w-5"></i>
+        Timings (AI)
+    </a>
+
+
+    <!-- 4. Finance -->
+    <p class="mb-3 mt-7 px-3 text-xs font-bold uppercase tracking-widest text-slate-400">
+        Finance
+    </p>
+
+    <a href="#" class="sidebar-link">
+        <i class="fa-solid fa-money-bill-transfer w-5"></i>
+        Payment Rates
+    </a>
+
+    <a href="#" class="sidebar-link">
+        <i class="fa-solid fa-credit-card w-5"></i>
+        Payments
+    </a>
+
+    <a href="#" class="sidebar-link">
+        <i class="fa-solid fa-file-invoice-dollar w-5"></i>
+        Salary Sheet
+    </a>
+
+
+    <!-- 5. Communication -->
+    <p class="mb-3 mt-7 px-3 text-xs font-bold uppercase tracking-widest text-slate-400">
+        Communication
+    </p>
+
+    <a href="{% url 'admin_panel:requests_leaves' %}" class="sidebar-link">
+        <i class="fa-solid fa-envelope-open-text w-5"></i>
+        Requests & Leaves
+    </a>
+
+    <a href="{% url 'admin_panel:announcements' %}" class="sidebar-link">
+        <i class="fa-solid fa-bullhorn w-5"></i>
+        Announcements
+    </a>
+
+
+    <!-- 6. Analytics -->
+    <p class="mb-3 mt-7 px-3 text-xs font-bold uppercase tracking-widest text-slate-400">
+        Analytics
+    </p>
+
+    <a href="{% url 'admin_panel:report' %}" class="sidebar-link">
+        <i class="fa-solid fa-chart-pie w-5"></i>
+        Reports
+    </a>
+
+
+    <!-- 7. System -->
+    <p class="mb-3 mt-7 px-3 text-xs font-bold uppercase tracking-widest text-slate-400">
+        System
+    </p>
+
+    <a href="{% url 'admin_panel:audit_logs' %}" class="sidebar-link">
+        <i class="fa-solid fa-clipboard-list w-5"></i>
+        Audit Log
+    </a>
+
+    <a href="#" class="sidebar-link">
+        <i class="fa-solid fa-gear w-5"></i>
+        Settings
+    </a>
+
+</nav>
+
+        <!-- Sidebar Footer -->
+        <div class="border-t border-cyan-100 p-4 dark:border-slate-700">
+
+            <div class="rounded-xl bg-linear-to-r from-cyan-50 to-blue-50
+                        p-4 dark:from-slate-800 dark:to-slate-700">
+
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center
+                                rounded-full bg-cyan-500 text-white">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+                        <p class="text-sm font-bold">Administrator</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            System Manager
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- Main Area -->
+    <div class="min-h-screen lg:ml-72">
+
+        <!-- Topbar -->
+        <header class="fixed left-0 right-0 top-0 z-30 flex h-20
+                       items-center justify-between border-b
+                       border-cyan-100 bg-white/90 px-4
+                       shadow-sm backdrop-blur-xl
+                       dark:border-slate-700 dark:bg-[#0b2238]/90
+                       sm:px-6 lg:left-72 lg:px-8">
+
+            <div class="flex items-center gap-4">
+
+                <!-- Mobile Menu -->
+                <button id="openSidebar"
+                        class="flex h-10 w-10 items-center justify-center
+                               rounded-xl bg-cyan-50 text-cyan-700
+                               transition hover:bg-cyan-100
+                               dark:bg-slate-700 dark:text-cyan-300
+                               lg:hidden">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+
+                <div>
+                    <h2 class="text-lg font-bold text-[#075985]
+                               dark:text-cyan-300 sm:text-xl">
+                        {% block page_heading %}Dashboard Overview{% endblock %}
+                    </h2>
+
+                    <p class="hidden text-xs text-slate-500 dark:text-slate-400 sm:block">
+                        Faculty and Admin Scheduling Tool
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-4">
+
+                <!-- Search -->
+                <button class="flex h-10 w-10 items-center justify-center
+                               rounded-xl text-slate-500 transition
+                               hover:bg-cyan-50 hover:text-cyan-600
+                               dark:hover:bg-slate-700 dark:hover:text-cyan-300">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <!-- Notifications -->
+                <button class="relative flex h-10 w-10 items-center justify-center
+                               rounded-xl text-slate-500 transition
+                               hover:bg-cyan-50 hover:text-cyan-600
+                               dark:hover:bg-slate-700 dark:hover:text-cyan-300">
+
+                    <i class="fa-solid fa-bell text-lg"></i>
+
+                    <span class="absolute right-2 top-2 h-2 w-2
+                                 rounded-full bg-red-500 ring-2 ring-white
+                                 dark:ring-[#0b2238]"></span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button id="themeToggle"
+                        type="button"
+                        aria-label="Toggle theme"
+                        class="flex h-10 w-10 items-center justify-center
+                               rounded-xl bg-amber-50 text-amber-500
+                               transition duration-300
+                               hover:rotate-12 hover:bg-amber-100
+                               dark:bg-slate-700 dark:text-cyan-300
+                               dark:hover:bg-slate-600">
+
+                    <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
+                </button>
+
+                <!-- Profile -->
+                <div class="hidden items-center gap-2 border-l
+                            border-slate-200 pl-4 dark:border-slate-700 sm:flex">
+
+                    <div class="flex h-10 w-10 items-center justify-center
+                                rounded-full bg-linear-to-br
+                                from-cyan-500 to-blue-600 text-white">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div class="hidden md:block">
+                        <p class="text-sm font-bold">Admin</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Administrator
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Logout -->
+                <a href="#"
+                   class="flex h-10 w-10 items-center justify-center
+                          rounded-xl text-red-500 transition
+                          hover:bg-red-50 hover:text-red-600
+                          dark:hover:bg-red-500/10">
+                    <i class="fa-solid fa-right-from-bracket text-lg"></i>
+                </a>
+            </div>
+        </header>
+
+
+        <!-- Page Content -->
+        <main class="px-4 pb-8 pt-28 sm:px-6 lg:px-8">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+    </div>
+
+
+    <!-- Sidebar & Theme Scripts -->
+    <script>
+
+        // Sidebar
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+
+        document.getElementById("openSidebar").addEventListener("click", () => {
+            sidebar.classList.remove("-translate-x-full");
+            overlay.classList.remove("hidden");
+        });
+
+        function closeSidebar() {
+            sidebar.classList.add("-translate-x-full");
+            overlay.classList.add("hidden");
+        }
+
+        document.getElementById("closeSidebar").addEventListener(
+            "click", closeSidebar
+        );
+
+        overlay.addEventListener("click", closeSidebar);
+
+
+        // Theme
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = document.getElementById("themeIcon");
+
+        function updateThemeIcon() {
+            const isDark = document.documentElement.classList.contains("dark");
+
+            themeIcon.className = isDark
+                ? "fa-solid fa-sun text-lg"
+                : "fa-solid fa-moon text-lg";
+        }
+
+        themeToggle.addEventListener("click", () => {
+
+            const isDark = document.documentElement.classList.contains("dark");
+
+            const newTheme = isDark ? "light" : "dark";
+
+            document.documentElement.classList.toggle(
+                "dark", newTheme === "dark"
+            );
+
+            localStorage.setItem("fast-theme", newTheme);
+
+            updateThemeIcon();
+        });
+
+        updateThemeIcon();
+
+
+        // Follow system theme until user manually selects one
+        window.matchMedia("(prefers-color-scheme: dark)")
+            .addEventListener("change", (event) => {
+
+                if (!localStorage.getItem("fast-theme")) {
+                    document.documentElement.classList.toggle(
+                        "dark", event.matches
+                    );
+
+                    updateThemeIcon();
+                }
+            });
+
+    </script>
+
+    {% block page_js %}{% endblock %}
+
+</body>
+</html>

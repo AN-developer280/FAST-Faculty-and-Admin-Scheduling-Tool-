@@ -1,0 +1,468 @@
+
+{% extends 'admin_panel/base.html' %}
+{% load static %}
+
+{% block title %}Student Attendance Report | FAST Admin{% endblock %}
+
+{% block page_heading %}Student  Report{% endblock %}
+
+{% block content %}
+
+<div class="space-y-6">
+
+    
+<!-- Page Header -->
+<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+
+    <div>
+       <h2 class="text-2xl font-bold text-slate-800 dark:text-white">
+            Student Attendance Report
+        </h2> 
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Monitor student attendance, absences and approved leaves across subjects and semesters.
+        </p>
+    </div>
+
+    <!-- Back Button -->
+    <a href="{% url 'admin_panel:report' %}"
+   class="inline-flex items-center justify-center gap-2 rounded-xl
+          bg-gradient-to-r from-cyan-600 to-blue-600
+          px-5 py-3 text-sm font-semibold text-white
+          shadow-lg shadow-blue-500/20
+          transition-all duration-300
+          hover:-translate-y-0.5 hover:shadow-xl
+          hover:shadow-blue-500/30
+          active:scale-95">
+
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to Reports
+
+</a>
+
+</div>
+
+
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-5">
+
+        <!-- Total Records -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm
+                    dark:border-slate-700 dark:bg-[#0d2942]">
+
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        Total Records
+                    </p>
+
+                    <h3 class="mt-2 text-3xl font-bold text-slate-800 dark:text-white">
+                        {{ total_records|default:"0" }}
+                    </h3>
+                </div>
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl
+                            bg-blue-100 text-blue-600 dark:bg-blue-500/20
+                            dark:text-blue-400">
+                    <i class="fa-solid fa-clipboard-list text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Present -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm
+                    dark:border-slate-700 dark:bg-[#0d2942]">
+
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        Present
+                    </p>
+
+                    <h3 class="mt-2 text-3xl font-bold text-green-600">
+                        {{ present_records|default:"0" }}
+                    </h3>
+                </div>
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl
+                            bg-green-100 text-green-600 dark:bg-green-500/20
+                            dark:text-green-400">
+                    <i class="fa-solid fa-user-check text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Absent -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm
+                    dark:border-slate-700 dark:bg-[#0d2942]">
+
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        Absent
+                    </p>
+
+                    <h3 class="mt-2 text-3xl font-bold text-red-600">
+                        {{ absent_records|default:"0" }}
+                    </h3>
+                </div>
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl
+                            bg-red-100 text-red-600 dark:bg-red-500/20
+                            dark:text-red-400">
+                    <i class="fa-solid fa-user-xmark text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- On Leave -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm
+                    dark:border-slate-700 dark:bg-[#0d2942]">
+
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        On Leave
+                    </p>
+
+                    <h3 class="mt-2 text-3xl font-bold text-amber-600">
+                        {{ leave_records|default:"0" }}
+                    </h3>
+                </div>
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl
+                            bg-amber-100 text-amber-600 dark:bg-amber-500/20
+                            dark:text-amber-400">
+                    <i class="fa-solid fa-calendar-minus text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Attendance Percentage -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm
+                    dark:border-slate-700 dark:bg-[#0d2942]">
+
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        Attendance Rate
+                    </p>
+
+                    <h3 class="mt-2 text-3xl font-bold text-cyan-600">
+                        {{ attendance_percentage|default:"0" }}%
+                    </h3>
+                </div>
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl
+                            bg-cyan-100 text-cyan-600 dark:bg-cyan-500/20
+                            dark:text-cyan-400">
+                    <i class="fa-solid fa-chart-pie text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Filters -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm
+                dark:border-slate-700 dark:bg-[#0d2942]">
+
+        <div class="mb-5">
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white">
+                Filter Attendance
+            </h3>
+
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Select semester, subject and date to find attendance records.
+            </p>
+        </div>
+
+
+        <form method="GET" class="grid grid-cols-1 gap-4 md:grid-cols-4">
+
+            <!-- Semester -->
+            <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700
+                              dark:text-slate-300">
+                    Semester
+                </label>
+
+                <select name="semester"
+                        class="w-full rounded-xl border border-slate-200 bg-white
+                               px-4 py-2.5 text-sm outline-none
+                               focus:border-cyan-500 dark:border-slate-600
+                               dark:bg-[#102f4a] dark:text-white">
+
+                    <option value="">All Semesters</option>
+
+                    {% for semester in semesters %}
+                        <option value="{{ semester.id }}"
+                            {% if request.GET.semester == semester.id|stringformat:"s" %}selected{% endif %}>
+                            {{ semester.name }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+            <!-- Subject -->
+            <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700
+                              dark:text-slate-300">
+                    Subject
+                </label>
+
+                <select name="subject"
+                        class="w-full rounded-xl border border-slate-200 bg-white
+                               px-4 py-2.5 text-sm outline-none
+                               focus:border-cyan-500 dark:border-slate-600
+                               dark:bg-[#102f4a] dark:text-white">
+
+                    <option value="">All Subjects</option>
+
+                    {% for subject in subjects %}
+                        <option value="{{ subject.id }}"
+                            {% if request.GET.subject == subject.id|stringformat:"s" %}selected{% endif %}>
+                            {{ subject.name }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+            <!-- Date -->
+            <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700
+                              dark:text-slate-300">
+                    Attendance Date
+                </label>
+
+                <input type="date"
+                       name="date"
+                       value="{{ request.GET.date }}"
+                       class="w-full rounded-xl border border-slate-200 bg-white
+                              px-4 py-2.5 text-sm outline-none
+                              focus:border-cyan-500 dark:border-slate-600
+                              dark:bg-[#102f4a] dark:text-white">
+            </div>
+
+
+            <!-- Student Search -->
+            <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700
+                              dark:text-slate-300">
+                    Student Search
+                </label>
+
+                <input type="text"
+                       name="search"
+                       value="{{ request.GET.search }}"
+                       placeholder="Search student..."
+                       class="w-full rounded-xl border border-slate-200 bg-white
+                              px-4 py-2.5 text-sm outline-none
+                              focus:border-cyan-500 dark:border-slate-600
+                              dark:bg-[#102f4a] dark:text-white">
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="flex gap-2 md:col-span-4">
+
+                <button type="submit"
+                        class="rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600
+                               px-5 py-2.5 text-sm font-semibold text-white
+                               hover:opacity-90">
+
+                    <i class="fa-solid fa-filter mr-2"></i>
+                    Apply Filters
+
+                </button>
+
+                <a href="{% url 'admin_panel:student_attendance_report' %}"
+                   class="rounded-xl bg-slate-100 px-5 py-2.5 text-sm
+                          font-semibold text-slate-700 hover:bg-slate-200
+                          dark:bg-slate-700 dark:text-white">
+
+                    Reset
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- Attendance Table -->
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm
+                dark:border-slate-700 dark:bg-[#0d2942]">
+
+        <div class="border-b border-slate-200 p-5 dark:border-slate-700">
+
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white">
+                Attendance Records
+            </h3>
+
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Student attendance and approved leaves submitted through the system.
+            </p>
+
+        </div>
+
+
+        <div class="w-full overflow-x-auto">
+
+            <table class="w-full min-w-[850px] text-left">
+
+                <thead class="bg-slate-50 text-xs uppercase tracking-wider
+                              text-slate-500 dark:bg-[#102f4a]
+                              dark:text-slate-400">
+
+                    <tr>
+                        <th class="px-5 py-4">Student</th>
+                        <th class="px-5 py-4">Roll Number</th>
+                        <th class="px-5 py-4">Subject</th>
+                        <th class="px-5 py-4">Semester</th>
+                        <th class="px-5 py-4">Teacher</th>
+                        <th class="px-5 py-4">Date</th>
+                        <th class="px-5 py-4">Status</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+
+                    {% for record in attendance_records %}
+
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#102f4a]">
+
+                        <!-- Student -->
+                        <td class="px-5 py-4 font-semibold text-slate-800
+                                   dark:text-white">
+                            {{ record.student.name }}
+                        </td>
+
+                        <!-- Roll Number -->
+                        <td class="px-5 py-4 text-sm text-slate-600
+                                   dark:text-slate-300">
+                            {{ record.student.roll_number }}
+                        </td>
+
+                        <!-- Subject -->
+                        <td class="px-5 py-4 text-sm text-slate-600
+                                   dark:text-slate-300">
+                            {{ record.subject.name }}
+                        </td>
+
+                        <!-- Semester -->
+                        <td class="px-5 py-4 text-sm text-slate-600
+                                   dark:text-slate-300">
+                            {{ record.semester.name }}
+                        </td>
+
+                        <!-- Teacher -->
+                        <td class="px-5 py-4 text-sm text-slate-600
+                                   dark:text-slate-300">
+                            {{ record.teacher.name }}
+                        </td>
+
+                        <!-- Date -->
+                        <td class="whitespace-nowrap px-5 py-4 text-sm
+                                   text-slate-600 dark:text-slate-300">
+                            {{ record.date|date:"d M Y" }}
+                        </td>
+
+                        <!-- Status -->
+                        <td class="px-5 py-4">
+
+                            {% if record.status == 'present' %}
+
+                                <span class="rounded-full bg-green-100 px-3 py-1
+                                             text-xs font-semibold text-green-700
+                                             dark:bg-green-500/20 dark:text-green-400">
+
+                                    <i class="fa-solid fa-check mr-1"></i>
+                                    Present
+
+                                </span>
+
+                            {% elif record.status == 'absent' %}
+
+                                <span class="rounded-full bg-red-100 px-3 py-1
+                                             text-xs font-semibold text-red-700
+                                             dark:bg-red-500/20 dark:text-red-400">
+
+                                    <i class="fa-solid fa-xmark mr-1"></i>
+                                    Absent
+
+                                </span>
+
+                            {% elif record.status == 'leave' %}
+
+                                <span class="rounded-full bg-amber-100 px-3 py-1
+                                             text-xs font-semibold text-amber-700
+                                             dark:bg-amber-500/20 dark:text-amber-400">
+
+                                    <i class="fa-solid fa-calendar-check mr-1"></i>
+                                    On Leave
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="rounded-full bg-slate-100 px-3 py-1
+                                             text-xs font-semibold text-slate-600
+                                             dark:bg-slate-700 dark:text-slate-300">
+
+                                    Not Marked
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="px-5 py-12 text-center">
+
+                            <div class="mb-3 text-4xl text-slate-300">
+                                <i class="fa-solid fa-calendar-xmark"></i>
+                            </div>
+
+                            <h4 class="font-semibold text-slate-700 dark:text-white">
+                                No Attendance Records Found
+                            </h4>
+
+                            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                                Attendance records will appear here when teachers submit them.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

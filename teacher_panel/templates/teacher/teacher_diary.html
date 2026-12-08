@@ -1,0 +1,644 @@
+{% extends 'teacher/base.html' %}
+{% load static %}
+
+{% block title %}Teacher Diary | FAST Teacher Portal{% endblock %}
+{% block page_heading %}Teacher Diary{% endblock %}
+
+{% block content %}
+
+<div class="mx-auto max-w-5xl space-y-6">
+
+    <!-- Page Heading -->
+    <div>
+        <h2 class="text-2xl font-bold text-slate-800 dark:text-white">
+            Daily Teaching Diary
+        </h2>
+
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Record your lecture activities and update your syllabus progress.
+        </p>
+    </div>
+
+
+    <!-- Step Indicator -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5
+                dark:border-slate-700 dark:bg-[#0d2942]">
+
+        <div class="grid grid-cols-3 gap-3">
+
+            <div class="diary-step-indicator text-center" data-step="1">
+                <div class="diary-step-number mx-auto flex h-9 w-9 items-center
+                            justify-center rounded-full bg-cyan-600
+                            text-sm font-bold text-white">
+                    1
+                </div>
+                <p class="mt-2 text-xs font-semibold text-cyan-600">
+                    Select Lecture
+                </p>
+            </div>
+
+            <div class="diary-step-indicator text-center" data-step="2">
+                <div class="diary-step-number mx-auto flex h-9 w-9 items-center
+                            justify-center rounded-full bg-slate-200
+                            text-sm font-bold text-slate-600 dark:bg-slate-700
+                            dark:text-slate-300">
+                    2
+                </div>
+                <p class="mt-2 text-xs font-semibold text-slate-500">
+                    Lecture Summary
+                </p>
+            </div>
+
+            <div class="diary-step-indicator text-center" data-step="3">
+                <div class="diary-step-number mx-auto flex h-9 w-9 items-center
+                            justify-center rounded-full bg-slate-200
+                            text-sm font-bold text-slate-600 dark:bg-slate-700
+                            dark:text-slate-300">
+                    3
+                </div>
+                <p class="mt-2 text-xs font-semibold text-slate-500">
+                    Review & Submit
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Lecture Gate -->
+    {% if diary_gate %}
+    <div class="rounded-xl border border-amber-200 bg-amber-50 p-4
+                text-sm text-amber-800 dark:border-amber-800
+                dark:bg-amber-900/20 dark:text-amber-300">
+
+        <i class="fa-solid fa-circle-info mr-2"></i>
+        {{ diary_gate }}
+
+    </div>
+    {% endif %}
+
+
+    <!-- No Subjects -->
+    {% if not subjects %}
+
+    <div class="rounded-2xl border border-dashed border-slate-300
+                bg-white p-10 text-center dark:border-slate-700
+                dark:bg-[#0d2942]">
+
+        <i class="fa-solid fa-book-open text-4xl text-slate-400"></i>
+
+        <h3 class="mt-4 text-lg font-bold text-slate-800 dark:text-white">
+            No Subjects Available
+        </h3>
+
+        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            No subjects yet. Choose them from Department first.
+        </p>
+
+    </div>
+
+    {% else %}
+
+
+    <!-- Diary Form -->
+    <div id="diary-form"
+         class="rounded-2xl border border-slate-200 bg-white p-5
+                dark:border-slate-700 dark:bg-[#0d2942]">
+
+        <!-- STEP 1 -->
+        <section class="diary-step" data-step="1">
+
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white">
+                Select Your Lecture
+            </h3>
+
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Select the subject for which you want to submit your diary.
+            </p>
+
+
+            <div class="mt-6">
+
+                <label class="mb-2 block text-sm font-semibold
+                              text-slate-700 dark:text-slate-300">
+                    Subject
+                </label>
+
+             <select id="diary-subject"
+        class="w-full rounded-xl border border-slate-300
+               bg-white px-4 py-3 text-sm text-slate-700
+               outline-none focus:border-cyan-500
+               dark:border-slate-600 dark:bg-[#102f4a]
+               dark:text-white">
+
+    <option value="">Select Subject</option>
+
+    {% for subject in subjects %}
+        <option value="{{ subject.id }}">
+            {{ subject.name }}
+        </option>
+    {% endfor %}
+
+</select>
+
+            </div>
+
+
+            <div class="mt-5 rounded-xl bg-cyan-50 p-4
+                        dark:bg-cyan-900/20">
+
+                <div class="flex items-start gap-3">
+
+                    <i class="fa-solid fa-lightbulb mt-1 text-cyan-600"></i>
+
+                    <div>
+                        <p class="text-sm font-semibold text-cyan-800
+                                  dark:text-cyan-300">
+                            Before You Continue
+                        </p>
+
+                        <p class="mt-1 text-xs text-cyan-700
+                                  dark:text-cyan-400">
+                            Make sure you select the subject of today's lecture.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="mt-6 flex justify-end">
+
+                <button type="button"
+                        class="diary-next rounded-xl bg-cyan-600 px-6 py-3
+                               text-sm font-semibold text-white
+                               hover:bg-cyan-700">
+
+                    Continue
+                    <i class="fa-solid fa-arrow-right ml-2"></i>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- STEP 2 -->
+        <section class="diary-step hidden" data-step="2">
+
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white">
+                Lecture Summary
+            </h3>
+
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Select the topics you covered during today's lecture.
+            </p>
+
+
+            <!-- Topics -->
+            <div class="mt-6">
+
+                <div class="mb-3 flex items-center justify-between">
+
+                    <h4 class="text-sm font-bold text-slate-800 dark:text-white">
+                        Topics Covered
+                    </h4>
+
+                    <span id="topic-count"
+                          class="text-xs font-semibold text-cyan-600">
+                        0 selected
+                    </span>
+
+                </div>
+
+
+                <div id="diary-topics"
+                     class="space-y-3">
+
+                    {% for topic in topics %}
+
+                    <label class="flex cursor-pointer items-center gap-3
+                                  rounded-xl border border-slate-200 p-4
+                                  transition hover:border-cyan-400
+                                  dark:border-slate-700
+                                  dark:hover:border-cyan-500">
+
+                        <input type="checkbox"
+                               class="diary-topic h-4 w-4 accent-cyan-600"
+                               value="{{ topic.id }}"
+                               data-topic="{{ topic.name }}">
+
+                        <span class="text-sm font-medium text-slate-700
+                                     dark:text-slate-200">
+                            {{ topic.name }}
+                        </span>
+
+                    </label>
+
+                    {% empty %}
+
+                    <div class="rounded-xl bg-slate-50 p-5 text-center
+                                text-sm text-slate-500 dark:bg-[#102f4a]">
+                        No pending syllabus topics available.
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+            <!-- AI Topic Summary -->
+<div class="mt-6 rounded-2xl border border-cyan-200
+            bg-cyan-50 p-5 dark:border-cyan-800
+            dark:bg-cyan-900/20">
+
+    <div class="flex items-center gap-3">
+
+        <div class="flex h-10 w-10 items-center justify-center
+                    rounded-xl bg-cyan-600 text-white">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-slate-800 dark:text-white">
+                AI Topic Summary
+            </h4>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+                Generate a draft, then review and edit it before submitting.
+            </p>
+        </div>
+
+    </div>
+
+    <form id="diary-csrf-form" class="hidden">
+        {% csrf_token %}
+    </form>
+
+    <button type="button"
+            id="generate-summary"
+            data-summary-url="{% url 'teacher:generate_diary_summary' %}"
+            class="mt-4 w-full rounded-xl bg-cyan-600
+                   px-4 py-3 text-sm font-semibold
+                   text-white hover:bg-cyan-700">
+
+        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>
+        Generate Summary
+
+    </button>
+
+    <div id="ai-summary-result" class="mt-4 hidden">
+
+        <label class="mb-2 block text-sm font-semibold
+                      text-slate-700 dark:text-slate-300">
+            Generated Summary
+        </label>
+
+        <textarea id="ai-summary"
+                  rows="5"
+                  class="w-full rounded-xl border border-slate-300
+                         bg-white p-3 text-sm dark:border-slate-600
+                         dark:bg-[#102f4a] dark:text-white"
+                  placeholder="AI summary will appear here..."></textarea>
+
+    </div>
+
+</div>
+
+
+            <!-- Class Activity -->
+            <div class="mt-6">
+
+                <label class="mb-2 block text-sm font-bold
+                              text-slate-800 dark:text-white">
+                    Class Activity
+                </label>
+
+                <select id="diary-activity"
+                        class="w-full rounded-xl border border-slate-300
+                               bg-white px-4 py-3 text-sm
+                               dark:border-slate-600 dark:bg-[#102f4a]
+                               dark:text-white">
+
+                    <option value="">Select Activity (Optional)</option>
+                    <option value="Lecture">Regular Lecture</option>
+                    <option value="Quiz">Quiz</option>
+                    <option value="Assignment">Assignment</option>
+                    <option value="Practical">Practical</option>
+                    <option value="Revision">Revision</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Homework -->
+            <div class="mt-5">
+
+                <label class="mb-2 block text-sm font-bold
+                              text-slate-800 dark:text-white">
+                    Homework
+                    <span class="font-normal text-slate-400">(Optional)</span>
+                </label>
+
+                <textarea id="diary-homework"
+                          rows="3"
+                          placeholder="Write homework or assignment details..."
+                          class="w-full rounded-xl border border-slate-300
+                                 bg-white px-4 py-3 text-sm outline-none
+                                 focus:border-cyan-500 dark:border-slate-600
+                                 dark:bg-[#102f4a] dark:text-white"></textarea>
+
+            </div>
+
+
+            <!-- Additional Notes -->
+            <div class="mt-5">
+
+                <label class="mb-2 block text-sm font-bold
+                              text-slate-800 dark:text-white">
+                    Additional Notes
+                    <span class="font-normal text-slate-400">(Optional)</span>
+                </label>
+
+                <textarea id="diary-notes"
+                          rows="3"
+                          placeholder="Any additional information about today's lecture..."
+                          class="w-full rounded-xl border border-slate-300
+                                 bg-white px-4 py-3 text-sm outline-none
+                                 focus:border-cyan-500 dark:border-slate-600
+                                 dark:bg-[#102f4a] dark:text-white"></textarea>
+
+            </div>
+
+
+            <div class="mt-6 flex justify-between gap-3">
+
+                <button type="button"
+                        class="diary-back rounded-xl border border-slate-300
+                               px-5 py-3 text-sm font-semibold
+                               text-slate-600 dark:border-slate-600
+                               dark:text-slate-300">
+
+                    <i class="fa-solid fa-arrow-left mr-2"></i>
+                    Back
+
+                </button>
+
+
+                <button type="button"
+                        class="diary-next rounded-xl bg-cyan-600 px-6 py-3
+                               text-sm font-semibold text-white
+                               hover:bg-cyan-700">
+
+                    Review Diary
+                    <i class="fa-solid fa-arrow-right ml-2"></i>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- STEP 3 -->
+        <section class="diary-step hidden" data-step="3">
+
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white">
+                Review Your Diary
+            </h3>
+
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Check your lecture details before submitting.
+            </p>
+
+
+            <div class="mt-6 space-y-4">
+
+                <div class="rounded-xl bg-slate-50 p-4
+                            dark:bg-[#102f4a]">
+
+                    <p class="text-xs font-semibold uppercase
+                              text-slate-500">
+                        Selected Subject
+                    </p>
+
+                    <p id="review-subject"
+                       class="mt-2 text-base font-bold text-slate-800
+                              dark:text-white">
+                        -
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl bg-slate-50 p-4
+                            dark:bg-[#102f4a]">
+
+                    <p class="text-xs font-semibold uppercase
+                              text-slate-500">
+                        Topics Covered
+                    </p>
+
+                    <ul id="review-topics"
+                        class="mt-3 list-inside list-disc space-y-2
+                               text-sm text-slate-700 dark:text-slate-300">
+                    </ul>
+
+                </div>
+
+
+                <div class="rounded-xl bg-slate-50 p-4
+                            dark:bg-[#102f4a]">
+
+                    <p class="text-xs font-semibold uppercase
+                              text-slate-500">
+                        AI Topic Summary
+                    </p>
+
+                    <p id="review-ai-summary"
+                       class="mt-2 whitespace-pre-wrap text-sm text-slate-800
+                              dark:text-white">
+                        No AI summary generated.
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl bg-slate-50 p-4
+                            dark:bg-[#102f4a]">
+
+                    <p class="text-xs font-semibold uppercase
+                              text-slate-500">
+                        Class Activity
+                    </p>
+
+                    <p id="review-activity"
+                       class="mt-2 text-sm text-slate-800 dark:text-white">
+                        -
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl bg-slate-50 p-4
+                            dark:bg-[#102f4a]">
+
+                    <p class="text-xs font-semibold uppercase
+                              text-slate-500">
+                        Homework
+                    </p>
+
+                    <p id="review-homework"
+                       class="mt-2 whitespace-pre-wrap text-sm
+                              text-slate-800 dark:text-white">
+                        -
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl bg-slate-50 p-4
+                            dark:bg-[#102f4a]">
+
+                    <p class="text-xs font-semibold uppercase
+                              text-slate-500">
+                        Additional Notes
+                    </p>
+
+                    <p id="review-notes"
+                       class="mt-2 whitespace-pre-wrap text-sm
+                              text-slate-800 dark:text-white">
+                        -
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="mt-6 flex flex-col-reverse justify-between gap-3 sm:flex-row">
+
+                <button type="button"
+                        class="diary-back rounded-xl border border-slate-300
+                               px-5 py-3 text-sm font-semibold
+                               text-slate-600 dark:border-slate-600
+                               dark:text-slate-300">
+
+                    <i class="fa-solid fa-arrow-left mr-2"></i>
+                    Edit Diary
+
+                </button>
+
+
+                <button type="button"
+                        id="submit-diary"
+                        {% if diary_gate %}disabled{% endif %}
+                        class="rounded-xl bg-emerald-600 px-6 py-3
+                               text-sm font-semibold text-white
+                               hover:bg-emerald-700
+                               disabled:cursor-not-allowed
+                               disabled:opacity-50">
+
+                    <i class="fa-solid fa-check mr-2"></i>
+                    Submit Diary
+
+                </button>
+                <!-- WhatsApp Share Button -->
+<button type="button"
+        id="share-whatsapp"
+        class="hidden rounded-xl bg-green-600 px-6 py-3
+               text-sm font-semibold text-white
+               hover:bg-green-700">
+
+    <i class="fa-brands fa-whatsapp mr-2 text-lg"></i>
+    Share on WhatsApp
+
+</button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    {% endif %}
+
+
+    <!-- Diary History -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5
+                dark:border-slate-700 dark:bg-[#0d2942]">
+
+        <div class="mb-5 flex items-center justify-between">
+
+            <div>
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white">
+                    Diary History
+                </h3>
+
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Your previously submitted lecture diaries.
+                </p>
+            </div>
+
+            <i class="fa-solid fa-clock-rotate-left text-xl text-cyan-600"></i>
+
+        </div>
+
+
+        {% for entry in diary_history %}
+
+        <div class="border-t border-slate-100 py-4
+                    dark:border-slate-700">
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+
+                <h4 class="font-semibold text-slate-800 dark:text-white">
+                    {{ entry.subject }}
+                </h4>
+
+                <span class="text-xs text-slate-500">
+                    {{ entry.date }}
+                </span>
+
+            </div>
+
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                {{ entry.entry }}
+            </p>
+
+            {% if entry.homework %}
+            <p class="mt-2 text-xs text-slate-500">
+                Homework: {{ entry.homework }}
+            </p>
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <div class="rounded-xl bg-slate-50 p-6 text-center
+                    dark:bg-[#102f4a]">
+
+            <i class="fa-solid fa-folder-open text-3xl text-slate-400"></i>
+
+            <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">
+                No diary records available yet.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block page_js %}
+<script src="{% static 'teacher/js/teacher_diary.js' %}"></script>
+{% endblock %}

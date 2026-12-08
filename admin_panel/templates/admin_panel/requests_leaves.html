@@ -1,0 +1,491 @@
+ 
+{% extends 'admin_panel/base.html' %}
+{% load static %}
+
+{% block title %}Requests & Leaves | FAST{% endblock %}
+
+{% block page_heading %}Requests & Leaves{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <!-- Page Header -->
+    <div>
+        <h2 class="text-2xl font-bold text-slate-800 dark:text-white">
+            Requests & Leaves
+        </h2>
+
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Manage teacher requests, leave approvals and substitute arrangements.
+        </p>
+    </div>
+
+
+    <!-- Teacher Requests -->
+    <section>
+
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+
+            <div>
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white">
+                    Teacher Requests
+                </h3>
+
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Review and manage teacher leave applications and other requests.
+                </p>
+            </div>
+
+            <span class="rounded-full bg-purple-100 px-3 py-1 text-sm font-semibold
+                         text-purple-700 dark:bg-purple-500/10 dark:text-purple-400">
+
+                {{ teacher_requests|length }} Requests
+
+            </span>
+
+        </div>
+
+
+        <div id="teacherRequests" class="grid grid-cols-1 gap-5 xl:grid-cols-2">
+
+            {% for item in teacher_requests %}
+
+            <div class="request-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm
+                        dark:border-slate-700 dark:bg-[#0d2942]"
+                 data-status="{{ item.status|lower }}"
+                 data-type="{{ item.type|lower }}">
+
+                <!-- Card Header -->
+                <div class="flex items-start justify-between gap-3">
+
+                    <div>
+                        <h4 class="font-bold text-slate-800 dark:text-white">
+                            {{ item.type }}
+                        </h4>
+
+                        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                            {{ item.requester_name }}
+                        </p>
+
+                        <p class="text-xs text-slate-400">
+                            Teacher Request
+                        </p>
+                    </div>
+
+
+                    {% if item.status == "Approved" %}
+
+                    <span class="status-badge rounded-full bg-green-100 px-3 py-1
+                                 text-xs font-semibold text-green-700">
+                        Approved
+                    </span>
+
+                    {% elif item.status == "Rejected" %}
+
+                    <span class="status-badge rounded-full bg-red-100 px-3 py-1
+                                 text-xs font-semibold text-red-700">
+                        Rejected
+                    </span>
+
+                    {% else %}
+
+                    <span class="status-badge rounded-full bg-amber-100 px-3 py-1
+                                 text-xs font-semibold text-amber-700">
+                        Pending
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Request Details -->
+                <div class="mt-5 space-y-3 rounded-xl bg-slate-50 p-4
+                            dark:bg-[#102f4a]">
+
+                    <div class="flex justify-between gap-3 text-sm">
+
+                        <span class="text-slate-500 dark:text-slate-400">
+                            Department
+                        </span>
+
+                        <span class="font-medium text-right text-slate-800 dark:text-white">
+                            {{ item.department|default:"Not specified" }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="flex justify-between gap-3 text-sm">
+
+                        <span class="text-slate-500 dark:text-slate-400">
+                            Needed On
+                        </span>
+
+                        <span class="font-medium text-right text-slate-800 dark:text-white">
+                            {{ item.needed_on|default:"Not specified" }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="flex justify-between gap-3 text-sm">
+
+                        <span class="text-slate-500 dark:text-slate-400">
+                            Subject
+                        </span>
+
+                        <span class="font-medium text-right text-slate-800 dark:text-white">
+                            {{ item.subject|default:"Not specified" }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="border-t border-slate-200 pt-3 dark:border-slate-700">
+
+                        <p class="mb-1 text-xs font-semibold uppercase text-slate-400">
+                            Details
+                        </p>
+
+                        <p class="text-sm text-slate-700 dark:text-slate-300">
+                            {{ item.details|default:"No details provided." }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Decision Information -->
+                {% if item.status != "Pending" %}
+
+                <div class="mt-4 rounded-lg border border-slate-200 p-3
+                            dark:border-slate-700">
+
+                    <p class="text-sm text-slate-600 dark:text-slate-300">
+
+                        {{ item.status }} by
+
+                        <span class="font-semibold">
+                            {{ item.decided_by|default:"Admin" }}
+                        </span>
+
+                    </p>
+
+                    {% if item.reason %}
+
+                    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                        Reason: {{ item.reason }}
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- Substitute Information -->
+                {% if item.type == "Leave" and item.status == "Approved" %}
+
+                <div class="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4
+                            dark:border-blue-900 dark:bg-blue-500/10">
+
+                    <div class="flex items-center justify-between gap-3">
+
+                        <div>
+                            <h5 class="text-sm font-semibold text-blue-800 dark:text-blue-300">
+                                Substitute Arrangement
+                            </h5>
+
+                            <p class="mt-1 text-xs text-blue-700 dark:text-blue-400">
+
+                                {% if item.substitute_arranged %}
+                                    Substitute arrangement completed.
+                                {% else %}
+                                    Substitute arrangement may be required.
+                                {% endif %}
+
+                            </p>
+                        </div>
+
+                        <i class="fa-solid fa-user-clock text-xl text-blue-500"></i>
+
+                    </div>
+
+
+                    {% if item.can_assign_substitute %}
+
+                    <button type="button"
+                            class="substitute-btn mt-4 w-full rounded-lg border border-blue-300
+                                   bg-white px-4 py-2 text-sm font-semibold text-blue-700
+                                   transition hover:bg-blue-100 dark:border-blue-800
+                                   dark:bg-[#0d2942] dark:text-blue-300"
+                            data-request-id="{{ item.id }}">
+
+                        <i class="fa-solid fa-users mr-1"></i>
+
+                        {% if item.substitute_arranged %}
+                            Change Substitute
+                        {% else %}
+                            Assign Substitute
+                        {% endif %}
+
+                    </button>
+
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- Mark as Arranged -->
+                {% if item.status == "Approved" and item.type == "Class resource" and not item.is_arranged %}
+
+                <button type="button"
+                        class="arranged-btn mt-4 w-full rounded-xl border border-green-300
+                               px-4 py-2.5 text-sm font-semibold text-green-700
+                               transition hover:bg-green-50 dark:border-green-800
+                               dark:text-green-400"
+                        data-request-id="{{ item.id }}">
+
+                    <i class="fa-solid fa-check-double mr-1"></i>
+                    Mark as Arranged
+
+                </button>
+
+                {% endif %}
+
+
+                <!-- Admin Decision -->
+                {% if item.status == "Pending" %}
+
+                <div class="mt-5 flex flex-wrap gap-3">
+
+                    <button type="button"
+                            class="approve-btn flex-1 rounded-xl bg-green-600 px-4 py-2.5
+                                   text-sm font-semibold text-white transition hover:bg-green-700"
+                            data-request-id="{{ item.id }}">
+
+                        <i class="fa-solid fa-check mr-1"></i>
+                        Approve
+
+                    </button>
+
+
+                    <button type="button"
+                            class="reject-btn flex-1 rounded-xl bg-red-600 px-4 py-2.5
+                                   text-sm font-semibold text-white transition hover:bg-red-700"
+                            data-request-id="{{ item.id }}">
+
+                        <i class="fa-solid fa-xmark mr-1"></i>
+                        Reject
+
+                    </button>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+            {% empty %}
+
+            <!-- Empty State -->
+            <div class="col-span-full rounded-2xl border border-dashed border-slate-300
+                        bg-white py-12 text-center dark:border-slate-700 dark:bg-[#0d2942]">
+
+                <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center
+                            rounded-full bg-purple-50 text-purple-500
+                            dark:bg-purple-500/10">
+
+                    <i class="fa-solid fa-inbox text-2xl"></i>
+
+                </div>
+
+                <h4 class="font-semibold text-slate-700 dark:text-white">
+                    No Teacher Requests Found
+                </h4>
+
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Teacher requests will appear here.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+<!-- Rejection Reason Modal -->
+<div id="rejectionModal"
+     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl
+                dark:bg-[#0d2942]">
+
+        <div class="mb-5 flex items-center justify-between">
+
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white">
+                Reject Request
+            </h3>
+
+            <button type="button"
+                    class="close-modal text-slate-400 hover:text-red-500"
+                    data-modal="rejectionModal">
+
+                <i class="fa-solid fa-xmark text-xl"></i>
+
+            </button>
+
+        </div>
+
+
+        <p class="mb-4 text-sm text-slate-500 dark:text-slate-400">
+            Please provide a reason for rejecting this request.
+        </p>
+
+
+        <form id="rejectionForm">
+
+            <input type="hidden" id="rejectionRequestId">
+
+            <label class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">
+                Rejection Reason
+            </label>
+
+            <textarea id="rejectionReason"
+                      rows="4"
+                      required
+                      placeholder="Enter rejection reason..."
+                      class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm
+                             text-slate-800 outline-none focus:border-red-500
+                             dark:border-slate-600 dark:bg-[#102f4a]
+                             dark:text-white"></textarea>
+
+
+            <div class="mt-5 flex justify-end gap-3">
+
+                <button type="button"
+                        class="close-modal rounded-xl border border-slate-300 px-4 py-2
+                               text-sm font-semibold text-slate-600 dark:border-slate-600
+                               dark:text-slate-300"
+                        data-modal="rejectionModal">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit"
+                        class="rounded-xl bg-red-600 px-5 py-2 text-sm font-semibold
+                               text-white hover:bg-red-700">
+
+                    Confirm Reject
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- Substitute Assignment Modal -->
+<div id="substituteModal"
+     class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto
+            bg-black/50 p-4">
+
+    <div class="my-auto w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl
+                dark:bg-[#0d2942]">
+
+        <div class="mb-5 flex items-center justify-between">
+
+            <div>
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white">
+                    Substitute Assignment
+                </h3>
+
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Assign substitute teachers to scheduled lectures.
+                </p>
+            </div>
+
+            <button type="button"
+                    class="close-modal text-slate-400 hover:text-red-500"
+                    data-modal="substituteModal">
+
+                <i class="fa-solid fa-xmark text-xl"></i>
+
+            </button>
+
+        </div>
+
+
+        <div id="substituteContent">
+
+            <div class="rounded-xl border border-dashed border-slate-300 p-8 text-center
+                        dark:border-slate-600">
+
+                <i class="fa-solid fa-calendar-days mb-3 text-3xl text-slate-400"></i>
+
+                <h4 class="font-semibold text-slate-700 dark:text-white">
+                    Timetable Information Required
+                </h4>
+
+                <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                    Lecture timings and available substitute teachers will appear
+                    here after timetable data is connected.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="mt-6 flex justify-end">
+
+            <button type="button"
+                    class="close-modal rounded-xl border border-slate-300 px-5 py-2
+                           text-sm font-semibold text-slate-600 dark:border-slate-600
+                           dark:text-slate-300">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- Frontend Message -->
+<div id="requestToast"
+     class="fixed bottom-5 right-5 z-60 hidden rounded-xl bg-slate-900
+            px-5 py-3 text-sm font-medium text-white shadow-lg">
+</div>
+
+{% endblock %}
+
+
+{% block page_js %}
+
+<script src="{% static 'admin_panel/js/requests_leaves.js' %}"></script>
+
+{% endblock %}
