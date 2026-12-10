@@ -16,8 +16,7 @@ urlpatterns = [
      path('add-subjects/', views.add_subject, name='add_subjects'),
      path('add-syllabus/', views.add_syllabus, name='add_syllabus'),
      path('subject-assignment/',views.subject_assignment, name='subject_assignment'),
-    #  path('subject-assignment/add/',views.add_subject_assignment, name='add_subject_assignment'),
-    path('timetables/', views.timetables, name='timetables'),
+     path('timetables/', views.timetables, name='timetables'),
     path('timings_ai/', views.timings_ai, name='timings_ai'),
     path( 'requests-leaves/',views.requests_leaves,name='requests_leaves'),
     path('announcements/', views.announcements, name='announcements'),
@@ -25,11 +24,9 @@ urlpatterns = [
     path('audit-logs/', views.audit_logs, name='audit_logs'),
     path('register-teacher/', views.register_teacher, name='register_teacher'),
     path('student-attendance-report/', views.student_attendance_report, name='student_attendance_report'),
-
-#    path('teacher-report/', views.teacher_report, name='teacher_report'),
-
-#    path('syllabus-report/', views.syllabus_report, name='syllabus_report'),
-
-#    path('payment-report/', views.payment_report, name='payment_report'),
+   path('teacher-report/', views.teacher_report, name='teacher_report'),
+   path('syllabus-report/', views.syllabus_report, name='syllabus_report'),
+   path('payment-report/', views.payment_report, name='payment_report'),
+   path('settings/', views.settings, name='settings'),
  
 ]

@@ -71,15 +71,11 @@ def register_teacher(request):
     return render(request, 'admin_panel/register_teacher.html')
 def student_attendance_report(request):
     return render(request, 'admin_panel/student_attendance_report.html')
-
-
-# def teacher_report(request):
-#     return render(request, 'admin_panel/teacher_report.html')
-
-
-# def syllabus_report(request):
-#     return render(request, 'admin_panel/syllabus_report.html')
-
-
-# def payment_report(request):
-#     return render(request, 'admin_panel/payment_report.html')
+def teacher_report(request):
+    return render(request, 'admin_panel/teacher_report.html')
+def syllabus_report(request):
+    return render(request, 'admin_panel/syllabus_report.html')
+def payment_report(request):
+    return render(request, 'admin_panel/payment_report.html')
+def settings(request):
+    return render(request, 'admin_panel/settings.html')
