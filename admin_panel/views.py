@@ -3,6 +3,8 @@ from django.shortcuts import render
 # Create your views here.
 from django.shortcuts import render
 from django.template import context
+from django.utils import timezone
+from django.utils import timezone
 from urllib3 import request
 
 def admin_dashboard(request):
@@ -79,3 +81,61 @@ def payment_report(request):
     return render(request, 'admin_panel/payment_report.html')
 def settings(request):
     return render(request, 'admin_panel/settings.html')
+# Payment Rates
+def payment_rates(request):
+    context = {
+        'stats': {
+            'total_subjects': 0,
+            'rates_assigned': 0,
+            'rates_pending': 0,
+            'unrated_lectures': 0,
+        },
+        'departments': [],
+        'subjects': [],
+    }
+
+    return render(
+        request,'admin_panel/payment_rates.html', context
+    )
+
+
+# Payments
+def payments(request):
+    context = {
+        'stats': {
+            'total_earned': 0,
+            'total_paid': 0,
+            'total_unpaid': 0,
+            'total_teachers': 0,
+        },
+        'teachers': [],
+        'payment_history': [],
+    }
+
+    return render(
+        request,'admin_panel/payments.html', context )
+
+
+# Salary Sheet
+def salary_sheet(request):
+
+    selected_month = request.GET.get(
+        'month',
+        timezone.localdate().strftime('%Y-%m')
+    )
+
+    context = {
+        'selected_month': selected_month,
+
+        'stats': {
+            'total_teachers': 0,
+            'total_lectures': 0,
+            'total_salary': 0,
+            'paid_salary': 0,
+            'unpaid_salary': 0,
+        },
+
+        'salary_records': [],
+    }
+
+    return render(request,'admin_panel/salary_sheet.html',context )

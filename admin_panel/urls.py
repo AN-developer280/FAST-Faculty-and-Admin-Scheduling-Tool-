@@ -28,5 +28,9 @@ urlpatterns = [
    path('syllabus-report/', views.syllabus_report, name='syllabus_report'),
    path('payment-report/', views.payment_report, name='payment_report'),
    path('settings/', views.settings, name='settings'),
+       # Finance
+    path('payment-rates/', views.payment_rates, name='payment_rates'),
+    path('payments/', views.payments, name='payments'),
+    path('salary-sheet/', views.salary_sheet, name='salary_sheet'),
  
 ]

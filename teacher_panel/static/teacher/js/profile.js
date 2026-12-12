@@ -1,4 +1,108 @@
- document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("change-password-form");
+
+    const message = document.getElementById("password-message");
+
+
+    if (!form) return;
+
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const currentPassword =
+            document.getElementById("current-password").value;
+
+        const newPassword =
+            document.getElementById("new-password").value;
+
+        const confirmPassword =
+            document.getElementById("confirm-password").value;
+
+
+        message.classList.remove("hidden");
+
+        if (!currentPassword || !newPassword || !confirmPassword) {
+
+            showMessage("Please fill in all password fields.", "error");
+
+            return;
+        }
+
+
+        if (newPassword.length < 6) {
+
+            showMessage(
+                "New password must contain at least 6 characters.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        if (newPassword !== confirmPassword) {
+
+            showMessage(
+                "New password and confirmation do not match.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        if (currentPassword === newPassword) {
+
+            showMessage(
+                "Your new password must be different from your current password.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        showMessage(
+            "Password form is ready. Backend integration is required to update your password.",
+            "info"
+        );
+
+    });
+
+
+    function showMessage(text, type) {
+
+        message.textContent = text;
+
+        message.className = "mb-4 rounded-xl p-3 text-sm";
+
+        if (type === "error") {
+
+            message.classList.add(
+                "bg-red-100",
+                "text-red-700",
+                "dark:bg-red-500/10",
+                "dark:text-red-400"
+            );
+
+        } else {
+
+            message.classList.add(
+                "bg-blue-100",
+                "text-blue-700",
+                "dark:bg-blue-500/10",
+                "dark:text-blue-400"
+            );
+
+        }
+
+    }
+
+});
+document.addEventListener("DOMContentLoaded", function () {
 
     // Profile Picture Elements
     const pictureInput = document.getElementById("profile-picture");

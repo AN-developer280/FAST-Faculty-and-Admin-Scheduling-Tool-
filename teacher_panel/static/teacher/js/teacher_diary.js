@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+ document.addEventListener("DOMContentLoaded", function () {
 
     const steps = document.querySelectorAll(".diary-step");
     if (!steps.length) return;
@@ -333,81 +333,89 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
-    // ==========================================
-    // WHATSAPP DIARY SHARING
-    // ==========================================
-
-    const whatsappButton = document.getElementById("share-whatsapp");
-    const submitDiaryButton = document.getElementById("submit-diary");
 
 
-    // Submit Diary
-    if (submitDiaryButton) {
+    // INITIALIZE
 
-        submitDiaryButton.addEventListener("click", function () {
+    updateTopicCount();
+    showStep(1);
 
-            const confirmation = confirm(
-                "Are you sure you want to submit this diary?"
-            );
+});
+ 
+// WHATSAPP DIARY SHARING
+ 
 
-            if (!confirmation) {
-                return;
-            }
-
-            alert("Diary submitted successfully!");
-
-            // Show WhatsApp button after submission
-            whatsappButton.classList.remove("hidden");
-
-            // Hide submit button
-            submitDiaryButton.classList.add("hidden");
-
-        });
-
-    }
+const whatsappButton = document.getElementById("share-whatsapp");
+const submitDiaryButton = document.getElementById("submit-diary");
 
 
-    // Share Diary on WhatsApp
-    if (whatsappButton) {
+// Submit Diary
+if (submitDiaryButton) {
 
-        whatsappButton.addEventListener("click", function () {
+    submitDiaryButton.addEventListener("click", function () {
 
-            const subjectSelect =
-                document.getElementById("diary-subject");
+        const confirmation = confirm(
+            "Are you sure you want to submit this diary?"
+        );
 
-            const subject =
-                subjectSelect.options[subjectSelect.selectedIndex].text;
+        if (!confirmation) {
+            return;
+        }
 
-            // Selected Topics
-            const selectedTopics = [
-                ...document.querySelectorAll(".diary-topic:checked")
-            ].map(topic => topic.dataset.topic);
+        alert("Diary submitted successfully!");
 
-            const topicsText = selectedTopics.length
-                ? selectedTopics.map(topic => "• " + topic).join("\n")
-                : "No specific topics selected";
+        // Show WhatsApp button after submission
+        whatsappButton.classList.remove("hidden");
 
+        // Hide submit button
+        submitDiaryButton.classList.add("hidden");
 
-            // Other Diary Information
-            const activity =
-                document.getElementById("diary-activity").value || "Not specified";
+    });
 
-            const homework =
-                document.getElementById("diary-homework").value.trim()
-                || "No homework assigned";
-
-            const notes =
-                document.getElementById("diary-notes").value.trim()
-                || "None";
-
-            const aiSummary =
-                document.getElementById("ai-summary").value.trim();
-
-            const today = new Date().toLocaleDateString("en-GB");
+}
 
 
-            // Create WhatsApp Message
-            const message = `
+// Share Diary on WhatsApp
+if (whatsappButton) {
+
+    whatsappButton.addEventListener("click", function () {
+
+        const subjectSelect =
+            document.getElementById("diary-subject");
+
+        const subject =
+            subjectSelect.options[subjectSelect.selectedIndex].text;
+
+        // Selected Topics
+        const selectedTopics = [
+            ...document.querySelectorAll(".diary-topic:checked")
+        ].map(topic => topic.dataset.topic);
+
+        const topicsText = selectedTopics.length
+            ? selectedTopics.map(topic => "• " + topic).join("\n")
+            : "No specific topics selected";
+
+
+        // Other Diary Information
+        const activity =
+            document.getElementById("diary-activity").value || "Not specified";
+
+        const homework =
+            document.getElementById("diary-homework").value.trim()
+            || "No homework assigned";
+
+        const notes =
+            document.getElementById("diary-notes").value.trim()
+            || "None";
+
+        const aiSummary =
+            document.getElementById("ai-summary").value.trim();
+
+        const today = new Date().toLocaleDateString("en-GB");
+
+
+        // Create WhatsApp Message
+        const message = `
 📚 *Teacher Daily Diary*
 
 📖 *Subject:* ${subject}
@@ -438,20 +446,12 @@ FAST Teacher Portal
         `;
 
 
-            // Open WhatsApp
-            const whatsappURL =
-                "https://wa.me/?text=" + encodeURIComponent(message);
+        // Open WhatsApp
+        const whatsappURL =
+            "https://wa.me/?text=" + encodeURIComponent(message);
 
-            window.open(whatsappURL, "_blank");
+        window.open(whatsappURL, "_blank");
 
-        });
+    });
 
-    }
-
-
-    // INITIALIZE
-
-    updateTopicCount();
-    showStep(1);
-
-});
+}

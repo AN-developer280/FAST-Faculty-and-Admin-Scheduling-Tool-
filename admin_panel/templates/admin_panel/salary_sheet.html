@@ -1,0 +1,277 @@
+{% extends "admin_panel/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="min-h-screen space-y-6 p-4 sm:p-6">
+
+    <!-- Header -->
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-cyan-600">
+                Finance Management
+            </p>
+
+            <h1 class="mt-1 text-2xl font-bold text-slate-800 dark:text-white">
+                Salary Sheet
+            </h1>
+
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Monthly salary overview of all teachers.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+            <button id="exportSalaryCSV"
+                class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+                <i class="fa-solid fa-file-csv mr-2"></i>
+                Export CSV
+            </button>
+
+            <button onclick="window.print()"
+                class="rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5">
+                <i class="fa-solid fa-print mr-2"></i>
+                Print
+            </button>
+        </div>
+    </div>
+
+
+    <!-- Month Filter -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+
+            <div>
+                <h2 class="font-bold text-slate-800 dark:text-white">
+                    Select Salary Month
+                </h2>
+
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    View salary records for a specific month.
+                </p>
+            </div>
+
+            <form method="GET" class="flex flex-col gap-3 sm:flex-row">
+                <input type="month"
+                    name="month"
+                    value="{{ selected_month }}"
+                    class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none focus:border-cyan-500 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+
+                <button type="submit"
+                    class="rounded-xl bg-cyan-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-700">
+                    <i class="fa-solid fa-filter mr-2"></i>
+                    Apply
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+            <p class="text-sm text-slate-500 dark:text-slate-400">Total Teachers</p>
+            <h2 class="mt-3 text-2xl font-bold text-slate-800 dark:text-white">
+                {{ stats.total_teachers|default:0 }}
+            </h2>
+            <i class="fa-solid fa-users mt-3 text-cyan-600"></i>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+            <p class="text-sm text-slate-500 dark:text-slate-400">Total Lectures</p>
+            <h2 class="mt-3 text-2xl font-bold text-slate-800 dark:text-white">
+                {{ stats.total_lectures|default:0 }}
+            </h2>
+            <i class="fa-solid fa-chalkboard-user mt-3 text-blue-600"></i>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+            <p class="text-sm text-slate-500 dark:text-slate-400">Total Salary</p>
+            <h2 class="mt-3 text-2xl font-bold text-slate-800 dark:text-white">
+                Rs. {{ stats.total_salary|default:0 }}
+            </h2>
+            <i class="fa-solid fa-wallet mt-3 text-cyan-600"></i>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+            <p class="text-sm text-slate-500 dark:text-slate-400">Paid Salary</p>
+            <h2 class="mt-3 text-2xl font-bold text-green-600">
+                Rs. {{ stats.paid_salary|default:0 }}
+            </h2>
+            <i class="fa-solid fa-circle-check mt-3 text-green-600"></i>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+            <p class="text-sm text-slate-500 dark:text-slate-400">Unpaid Salary</p>
+            <h2 class="mt-3 text-2xl font-bold text-orange-600">
+                Rs. {{ stats.unpaid_salary|default:0 }}
+            </h2>
+            <i class="fa-solid fa-clock mt-3 text-orange-600"></i>
+        </div>
+
+    </div>
+
+
+    <!-- Salary Table -->
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+
+        <div class="flex flex-col justify-between gap-3 border-b border-slate-200 p-5 sm:flex-row sm:items-center dark:border-slate-700">
+
+            <div>
+                <h2 class="font-bold text-slate-800 dark:text-white">
+                    Monthly Teacher Salary
+                </h2>
+
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Salary calculated from completed lectures.
+                </p>
+            </div>
+
+            <span class="rounded-xl bg-cyan-50 px-4 py-2 text-sm font-semibold text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-400">
+                <i class="fa-regular fa-calendar mr-2"></i>
+                {{ selected_month|default:"Select Month" }}
+            </span>
+
+        </div>
+
+
+        <!-- Search -->
+        <div class="border-b border-slate-200 p-5 dark:border-slate-700">
+            <div class="relative max-w-md">
+                <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                <input type="text"
+                    id="salarySearch"
+                    placeholder="Search teacher..."
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm outline-none focus:border-cyan-500 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+            </div>
+        </div>
+
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm" id="salaryTable">
+
+                <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500 dark:bg-slate-900/70 dark:text-slate-400">
+                    <tr>
+                        <th class="px-5 py-4">Teacher</th>
+                        <th class="px-5 py-4">Lectures</th>
+                        <th class="px-5 py-4">Substitute Lectures</th>
+                        <th class="px-5 py-4">Total Salary</th>
+                        <th class="px-5 py-4">Paid</th>
+                        <th class="px-5 py-4">Unpaid</th>
+                        <th class="px-5 py-4">Status</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+
+                    {% for record in salary_records %}
+
+                    <tr class="salary-row transition hover:bg-slate-50 dark:hover:bg-slate-700/30"
+                        data-name="{{ record.teacher_name|lower }}">
+
+                        <td class="px-5 py-4">
+                            <p class="font-semibold text-slate-800 dark:text-white">
+                                {{ record.teacher_name }}
+                            </p>
+
+                            <p class="mt-1 text-xs text-slate-500">
+                                {{ record.department|default:"-" }}
+                            </p>
+                        </td>
+
+                        <td class="px-5 py-4 text-slate-600 dark:text-slate-300">
+                            {{ record.lectures|default:0 }}
+                        </td>
+
+                        <td class="px-5 py-4 text-slate-600 dark:text-slate-300">
+                            {{ record.substitute_lectures|default:0 }}
+                        </td>
+
+                        <td class="px-5 py-4 font-semibold text-slate-800 dark:text-white">
+                            Rs. {{ record.total_salary|default:0 }}
+                        </td>
+
+                        <td class="px-5 py-4 font-semibold text-green-600">
+                            Rs. {{ record.paid|default:0 }}
+                        </td>
+
+                        <td class="px-5 py-4 font-semibold text-orange-600">
+                            Rs. {{ record.unpaid|default:0 }}
+                        </td>
+
+                        <td class="px-5 py-4">
+                            {% if record.unpaid > 0 %}
+                                <span class="rounded-lg bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-700 dark:bg-orange-500/10 dark:text-orange-400">
+                                    Pending
+                                </span>
+                            {% else %}
+                                <span class="rounded-lg bg-green-100 px-3 py-1 text-xs font-semibold text-green-700 dark:bg-green-500/10 dark:text-green-400">
+                                    Paid
+                                </span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="px-5 py-12 text-center">
+                            <i class="fa-solid fa-file-invoice-dollar mb-3 text-3xl text-slate-300"></i>
+
+                            <p class="font-semibold text-slate-600 dark:text-slate-300">
+                                No salary records available
+                            </p>
+
+                            <p class="mt-1 text-sm text-slate-400">
+                                Salary records will appear here once available.
+                            </p>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+
+        <!-- Grand Total -->
+        <div class="flex flex-col justify-between gap-3 border-t border-slate-200 bg-slate-50 p-5 sm:flex-row sm:items-center dark:border-slate-700 dark:bg-slate-900/50">
+
+            <div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Monthly Grand Total
+                </p>
+
+                <h2 class="mt-1 text-xl font-bold text-slate-800 dark:text-white">
+                    Rs. {{ stats.total_salary|default:0 }}
+                </h2>
+            </div>
+
+            <div class="text-sm">
+                <span class="font-semibold text-green-600">
+                    Paid: Rs. {{ stats.paid_salary|default:0 }}
+                </span>
+
+                <span class="mx-2 text-slate-300">|</span>
+
+                <span class="font-semibold text-orange-600">
+                    Pending: Rs. {{ stats.unpaid_salary|default:0 }}
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{% static 'js/admin/salary_sheet.js' %}"></script>
+
+{% endblock %}
