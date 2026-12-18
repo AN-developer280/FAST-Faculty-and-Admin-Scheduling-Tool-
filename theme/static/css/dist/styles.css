@@ -2828,12 +2828,6 @@
   .min-w-262\.5 {
     min-width: calc(var(--spacing) * 262.5);
   }
-  .min-w-\[650px\] {
-    min-width: 650px;
-  }
-  .min-w-\[750px\] {
-    min-width: 750px;
-  }
   .min-w-\[850px\] {
     min-width: 850px;
   }
@@ -2918,9 +2912,6 @@
   }
   .flex-wrap {
     flex-wrap: wrap;
-  }
-  .place-items-center {
-    place-items: center;
   }
   .items-center {
     align-items: center;
