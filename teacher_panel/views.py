@@ -1,15 +1,25 @@
-from django.http import request
-from django.shortcuts import render
-
-# Create your views here.
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
+from django.contrib.auth.decorators import user_passes_test
+
+
+def is_teacher_user(user):
+    return (
+        user.is_authenticated
+        and user.groups.filter(name='Teacher').exists()
+    )
+
+
+teacher_required = user_passes_test(
+    is_teacher_user,
+    login_url='accounts:login'
+)
  
 
 # Home Page
   
-
+@teacher_required
 def home(request):
 
     pending_reminders = [
@@ -38,6 +48,7 @@ def home(request):
 
 
 # Department Page
+@teacher_required
 def department(request):
 
     weekdays = [
@@ -58,6 +69,7 @@ def department(request):
 
 
 # Timetable Page
+@teacher_required
 def timetable(request):
 
     days = [
@@ -87,12 +99,14 @@ def timetable(request):
     return render(request, 'teacher/timetable.html', context)
 
 # Syllabus Tracker Page
+@teacher_required
 def syllabus_tracker(request):
    
     return render(request, 'teacher/syllabus_tracker.html')
 
  
 # Attendance Page
+@teacher_required
 def attendance(request):
 
     context = {
@@ -110,6 +124,7 @@ def attendance(request):
     )
 
 # teacher diary Page
+@teacher_required
 def teacher_diary(request):
 
     context = {
@@ -128,6 +143,7 @@ def teacher_diary(request):
 
 
 # Leave & Request Page
+@teacher_required
 def leave_request(request):
 
     context = {
@@ -142,6 +158,7 @@ def leave_request(request):
     )
 
 # Announcements Page
+@teacher_required
 def announcements(request):
 
     context = {
@@ -158,6 +175,7 @@ def announcements(request):
 
 
 # My Report Page
+@teacher_required
 def my_report(request):
 
     context = {
@@ -201,7 +219,7 @@ def my_report(request):
  
 
 # My Pay Page
-
+@teacher_required
 def my_pay(request):
 
     today = timezone.localdate()
@@ -249,6 +267,7 @@ def my_pay(request):
 
 
 # Profile Page
+@teacher_required
 def profile(request):
 
     context = {
