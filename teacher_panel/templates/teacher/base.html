@@ -1,13 +1,12 @@
  {% load static %}
 {% load tailwind_tags %}
 
-\<!DOCTYPE html>
+<!DOCTYPE html>
 
-\<html lang="en">
+<html lang="en">
 
-\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-```
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{% block title %}FAST Teacher Portal{% endblock %}</title>
 
 {% tailwind_css %}
@@ -15,47 +14,41 @@
 <!-- Font Awesome -->
 <link rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-<!-- Theme Initialization -->
+ 
+ <!-- Theme Initialization -->
 <script>
-    const savedTheme = localStorage.getItem("fast-theme");
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    (function () {
 
-    if (savedTheme === "dark" || (!savedTheme && systemDark)) {
-        document.documentElement.classList.add("dark");
-    }
+        const savedTheme = localStorage.getItem("fast-theme");
+
+        const systemDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+        ).matches;
+
+        if (savedTheme === "dark" || (!savedTheme && systemDark)) {
+            document.documentElement.classList.add("dark");
+        }
+
+    })();
 </script>
 
 {% block page_css %}{% endblock %}
-```
-
-\</head>
-
-\<body class="min-h-screen bg-[#e9f7fb] text-[#0e2a3a] transition-colors duration-300 dark\:bg-[#06182a] dark\:text-[#e3f4fb]">
-
-```
-<!-- ===================================== -->
+</head>
+ <body class="min-h-screen bg-[#e9f7fb] text-[#0e2a3a] transition-colors duration-300 dark:bg-[#06182a] dark:text-[#e3f4fb]">
 <!-- MOBILE SIDEBAR OVERLAY -->
-<!-- ===================================== -->
-
 <div id="sidebarOverlay"
      class="fixed inset-0 z-40 hidden bg-slate-950/50 lg:hidden">
 </div>
 
 
-
-<!-- ===================================== -->
 <!-- SIDEBAR -->
-<!-- ===================================== -->
-
 <aside id="sidebar"
-       class="fixed left-0 top-0 z-50 flex h-screen w-72 -translate-x-full flex-col border-r border-cyan-100 bg-white shadow-sm transition-transform duration-300 dark:border-slate-700 dark:bg-[#0b2238] lg:translate-x-0">
+      class="fixed left-0 top-0 z-50 flex h-screen w-72 -translate-x-full flex-col border-r border-cyan-100 bg-white shadow-sm transition-transform duration-300 dark:border-slate-700 dark:bg-[#0b2238] lg:translate-x-0">
 
 
     <!-- SIDEBAR HEADER -->
     <div class="flex h-20 shrink-0 items-center justify-between border-b border-cyan-100 px-5 dark:border-slate-700">
 
-        <!-- Logo -->
         <a href="{% url 'teacher:home' %}" class="flex items-center gap-3">
 
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-600 text-white">
@@ -74,7 +67,6 @@
 
         </a>
 
-
         <!-- Mobile Close Button -->
         <button id="closeSidebar"
                 type="button"
@@ -86,7 +78,6 @@
         </button>
 
     </div>
-
 
 
     <!-- SIDEBAR NAVIGATION -->
@@ -105,7 +96,6 @@
             Home
 
         </a>
-
 
 
         <!-- Academic -->
@@ -154,7 +144,6 @@
         </a>
 
 
-
         <!-- Communication -->
         <p class="mb-3 mt-7 px-3 text-xs font-bold uppercase tracking-wider text-slate-400">
             Communication
@@ -175,7 +164,6 @@
             Announcements
 
         </a>
-
 
 
         <!-- Performance -->
@@ -200,7 +188,6 @@
         </a>
 
 
-
         <!-- Account -->
         <p class="mb-3 mt-7 px-3 text-xs font-bold uppercase tracking-wider text-slate-400">
             Account
@@ -215,7 +202,6 @@
         </a>
 
     </nav>
-
 
 
     <!-- SIDEBAR FOOTER -->
@@ -244,23 +230,15 @@
 </aside>
 
 
-
-
-<!-- ===================================== -->
 <!-- MAIN PAGE AREA -->
-<!-- ===================================== -->
-
 <div class="min-h-screen lg:ml-72">
 
 
-    <!-- ===================================== -->
     <!-- PAGE TOPBAR -->
-    <!-- ===================================== -->
-
     <header class="fixed left-0 right-0 top-0 z-30 flex h-20 items-center justify-between border-b border-cyan-100 bg-white px-4 shadow-sm dark:border-slate-700 dark:bg-[#0b2238] sm:px-6 lg:left-72 lg:px-8">
 
 
-        <!-- LEFT SIDE: PAGE TITLE -->
+        <!-- LEFT SIDE -->
         <div class="flex min-w-0 items-center gap-3">
 
             <!-- Mobile Menu Button -->
@@ -294,8 +272,7 @@
         </div>
 
 
-
-        <!-- RIGHT SIDE: PAGE ACTIONS -->
+        <!-- RIGHT SIDE -->
         <div class="flex shrink-0 items-center gap-1 sm:gap-3">
 
 
@@ -347,7 +324,6 @@
             </div>
 
 
-
             <!-- NOTIFICATIONS -->
             <button type="button"
                     aria-label="Notifications"
@@ -358,7 +334,6 @@
                 <span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-[#0b2238]"></span>
 
             </button>
-
 
 
             <!-- THEME TOGGLE -->
@@ -372,11 +347,9 @@
             </button>
 
 
-
             <!-- PROFILE -->
             <div class="hidden items-center gap-3 border-l border-slate-200 pl-3 dark:border-slate-700 sm:flex">
 
-                <!-- Profile Picture -->
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-cyan-600 text-white">
 
                     {% if profile.profile_picture %}
@@ -394,7 +367,6 @@
                 </div>
 
 
-                <!-- Teacher Information -->
                 <div class="hidden md:block">
 
                     <p class="text-sm font-bold text-slate-800 dark:text-white">
@@ -410,31 +382,27 @@
             </div>
 
 
-
             <!-- LOGOUT -->
-     <form method="post" action="{% url 'accounts:logout' %}">
-    {% csrf_token %}
+            <form method="post" action="{% url 'accounts:logout' %}">
 
-    <button type="submit"
-            aria-label="Logout"
-            class="flex h-10 w-10 items-center justify-center rounded-lg text-red-500 transition hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10">
+                {% csrf_token %}
 
-        <i class="fa-solid fa-right-from-bracket text-lg"></i>
+                <button type="submit"
+                        aria-label="Logout"
+                        class="flex h-10 w-10 items-center justify-center rounded-lg text-red-500 transition hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10">
 
-    </button>
-</form>
+                    <i class="fa-solid fa-right-from-bracket text-lg"></i>
+
+                </button>
+
+            </form>
 
         </div>
 
     </header>
 
 
-
-
-    <!-- ===================================== -->
     <!-- PAGE CONTENT -->
-    <!-- ===================================== -->
-
     <main class="min-h-screen px-4 pb-8 pt-28 sm:px-6 lg:px-8">
 
         {% block content %}
@@ -445,15 +413,12 @@
 </div>
 
 
+<!-- DASHBOARD JAVASCRIPT -->
+ <script src="{% static 'teacher/js/base.js' %}"></script>
 
- 
-
-
-<!-- Page Specific JavaScript -->
+<!-- PAGE SPECIFIC JAVASCRIPT -->
 {% block page_js %}
     <script src="{% static 'teacher/js/topbar_search.js' %}"></script>
-    <script src="{% static 'teacher/js/base.js' %}"></script>
 {% endblock %}
 
-</body>
-</html>
+</body> </html>
