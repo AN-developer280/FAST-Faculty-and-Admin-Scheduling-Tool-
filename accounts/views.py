@@ -38,3 +38,5 @@ def teacher_application(request):
     return render(request, 'accounts/teacher_application.html')
 def set_password(request):
     return render(request, 'accounts/set_password.html')
+# logout view
+def logout_view(request):return redirect('core:home')

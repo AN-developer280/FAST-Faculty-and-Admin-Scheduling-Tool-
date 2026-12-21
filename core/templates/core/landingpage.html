@@ -1,0 +1,1119 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FAST | Faculty & Admin Scheduling Tool</title>
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body class="bg-[#e9f7fb] text-[#0e2a3a] dark:bg-[#06182a] dark:text-white">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="fixed top-0 left-0 w-full z-50 bg-white dark:bg-[#0d2942] shadow-md">
+
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            <!-- Logo -->
+
+            <a href="#home" class="flex items-center gap-3">
+
+                <div class="w-11 h-11 bg-cyan-600 rounded-xl flex items-center justify-center text-white">
+                    <i class="fa-solid fa-building-columns text-xl"></i>
+                </div>
+
+                <div>
+                    <h1 class="text-xl font-bold">FAST</h1>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                        FACULTY MANAGEMENT
+                    </p>
+                </div>
+
+            </a>
+
+            <!-- Desktop Menu -->
+
+            <div class="hidden lg:flex gap-7 font-semibold text-sm">
+
+                <a href="#home" class="hover:text-cyan-600">Home</a>
+
+                <a href="#features" class="hover:text-cyan-600">Features</a>
+
+                <a href="#about" class="hover:text-cyan-600">About</a>
+
+                <a href="#how-it-works" class="hover:text-cyan-600">How It Works</a>
+
+                <a href="#contact" class="hover:text-cyan-600">Contact</a>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="flex items-center gap-3">
+
+                <!-- Theme Button -->
+
+                <button id="theme-toggle"
+                    class="w-10 h-10 border rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+
+                </button>
+
+                <!-- Login -->
+
+                <a href="/accounts/login/"
+                    class="hidden sm:block px-5 py-2 border border-cyan-600 text-cyan-600 rounded-lg hover:bg-cyan-600 hover:text-white">
+
+                    Login
+
+                </a>
+
+                <!-- Apply -->
+
+                {% comment %} <a href="{% url 'accounts:teacher_application' %}"
+                    class="hidden sm:block px-5 py-2 bg-cyan-600 text-white rounded-lg hover:bg-blue-600">
+
+                    Apply Now
+
+                </a> {% endcomment %}
+
+                <!-- Mobile Menu Button -->
+
+                <button id="mobile-menu-button"
+                    class="lg:hidden w-10 h-10 border rounded-lg">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </nav>
+
+        <!-- Mobile Menu -->
+
+        <div id="mobile-menu"
+            class="hidden lg:hidden bg-white dark:bg-[#0d2942] border-t p-6">
+
+            <div class="flex flex-col gap-5">
+
+                <a href="#home">Home</a>
+
+                <a href="#features">Features</a>
+
+                <a href="#about">About</a>
+
+                <a href="#how-it-works">How It Works</a>
+
+                <a href="#contact">Contact</a>
+
+                <a href="/accounts/login/" class="text-cyan-600">
+                    Login
+                </a>
+
+                <a href="{% url 'accounts:teacher_application' %}"
+                    class="bg-cyan-600 text-white text-center py-3 rounded-lg">
+
+                    Apply Now
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section id="home"
+        class="min-h-screen pt-32 pb-20 flex items-center">
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+
+            <!-- Hero Text -->
+
+            <div>
+
+                <span class="inline-block bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-400 px-4 py-2 rounded-full text-sm font-bold">
+
+                    SMART FACULTY MANAGEMENT SYSTEM
+
+                </span>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mt-6">
+
+                    Smarter
+
+                    <span class="text-cyan-600">
+                        Scheduling.
+                    </span>
+
+                    <br>
+
+                    Better
+
+                    <span class="text-cyan-600">
+                        Management.
+                    </span>
+
+                </h1>
+
+                <p class="mt-6 text-gray-600 dark:text-gray-400 leading-8">
+
+                    A centralized platform designed to simplify faculty scheduling,
+                    academic management, attendance tracking, and university operations.
+
+                </p>
+
+                <!-- Buttons -->
+
+                <div class="flex flex-wrap gap-4 mt-8">
+
+                    <a href="/accounts/login/"
+                        class="px-7 py-3 bg-cyan-600 text-white rounded-lg hover:bg-blue-600">
+
+                        Access Portal
+
+                        <i class="fa-solid fa-arrow-right ml-2"></i>
+
+                    </a>
+
+                    <a href="#features"
+                        class="px-7 py-3 border border-cyan-600 text-cyan-600 rounded-lg hover:bg-cyan-600 hover:text-white">
+
+                        Explore Features
+
+                    </a>
+
+                </div>
+
+                <!-- Highlights -->
+
+                <div class="flex flex-wrap gap-10 mt-12">
+
+                    <div>
+                        <h3 class="text-2xl font-bold text-cyan-600">
+                            Smart
+                        </h3>
+
+                        <p class="text-sm text-gray-500">
+                            Scheduling
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold text-cyan-600">
+                            Centralized
+                        </h3>
+
+                        <p class="text-sm text-gray-500">
+                            Management
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold text-cyan-600">
+                            Digital
+                        </h3>
+
+                        <p class="text-sm text-gray-500">
+                            Academic Records
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Dashboard Preview -->
+
+            <div class="bg-white dark:bg-[#0d2942] rounded-2xl shadow-xl p-6 border dark:border-gray-700">
+
+                <div class="flex justify-between items-center mb-8">
+
+                    <div>
+
+                        <p class="text-sm text-gray-500">
+                            SYSTEM OVERVIEW
+                        </p>
+
+                        <h2 class="text-2xl font-bold mt-1">
+                            Dashboard Preview
+                        </h2>
+
+                    </div>
+
+                    <div class="w-12 h-12 bg-cyan-100 dark:bg-cyan-950 text-cyan-600 rounded-xl flex items-center justify-center">
+
+                        <i class="fa-solid fa-chart-pie text-xl"></i>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Dashboard Cards -->
+
+                <div class="grid grid-cols-2 gap-4">
+
+                    <div class="p-5 bg-cyan-50 dark:bg-[#123b55] rounded-xl">
+
+                        <i class="fa-solid fa-calendar-days text-cyan-600 text-2xl"></i>
+
+                        <h3 class="font-bold mt-4">
+                            AI Timetable
+                        </h3>
+
+                        <p class="text-xs text-gray-500 mt-2">
+                            Intelligent schedule generation
+                        </p>
+
+                    </div>
+
+
+                    <div class="p-5 bg-blue-50 dark:bg-[#173657] rounded-xl">
+
+                        <i class="fa-solid fa-user-check text-blue-600 text-2xl"></i>
+
+                        <h3 class="font-bold mt-4">
+                            Attendance
+                        </h3>
+
+                        <p class="text-xs text-gray-500 mt-2">
+                            Digital attendance
+                        </p>
+
+                    </div>
+
+
+                    <div class="p-5 bg-indigo-50 dark:bg-[#202f55] rounded-xl">
+
+                        <i class="fa-solid fa-book-open text-indigo-600 text-2xl"></i>
+
+                        <h3 class="font-bold mt-4">
+                            Syllabus Tracker
+                        </h3>
+
+                        <p class="text-xs text-gray-500 mt-2">
+                            Topic progress
+                        </p>
+
+                    </div>
+
+
+                    <div class="p-5 bg-orange-50 dark:bg-[#44351f] rounded-xl">
+
+                        <i class="fa-solid fa-chart-line text-orange-600 text-2xl"></i>
+
+                        <h3 class="font-bold mt-4">
+                            Analytics
+                        </h3>
+
+                        <p class="text-xs text-gray-500 mt-2">
+                            Academic insights
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Footer -->
+
+                <div class="mt-5 p-4 bg-gray-100 dark:bg-[#102f4a] rounded-xl flex items-center gap-4">
+
+                    <i class="fa-solid fa-shield-halved text-cyan-600 text-2xl"></i>
+
+                    <div>
+
+                        <h3 class="font-bold">
+                            Centralized Platform
+                        </h3>
+
+                        <p class="text-xs text-gray-500">
+                            Academic operations in one place
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FEATURES SECTION ================= -->
+
+    <section id="features" class="py-20">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center mb-14">
+
+                <p class="text-cyan-600 font-bold">
+                    OUR FEATURES
+                </p>
+
+                <h2 class="text-3xl sm:text-4xl font-bold mt-4">
+
+                    Everything You Need
+
+                    <span class="text-cyan-600">
+                        In One Platform
+                    </span>
+
+                </h2>
+
+                <p class="text-gray-500 dark:text-gray-400 mt-4">
+
+                    Simplifying academic workflows through centralized faculty
+                    and administrative management.
+
+                </p>
+
+            </div>
+
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+
+                <!-- Feature 1 -->
+
+                <div class="bg-white dark:bg-[#0d2942] p-7 rounded-xl shadow-md border dark:border-gray-700 hover:shadow-xl">
+
+                    <i class="fa-solid fa-calendar-check text-3xl text-cyan-600"></i>
+
+                    <h3 class="text-xl font-bold mt-5">
+                        AI-Powered Timetable
+                    </h3>
+
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-7 mt-3">
+
+                        Generate optimized academic timetables using teachers'
+                        suggested days and available time slots.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Feature 2 -->
+
+                <div class="bg-white dark:bg-[#0d2942] p-7 rounded-xl shadow-md border dark:border-gray-700 hover:shadow-xl">
+
+                    <i class="fa-solid fa-users-gear text-3xl text-cyan-600"></i>
+
+                    <h3 class="text-xl font-bold mt-5">
+                        Faculty Management
+                    </h3>
+
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-7 mt-3">
+
+                        Manage teacher information, departments, subject
+                        assignments and academic responsibilities.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Feature 3 -->
+
+                <div class="bg-white dark:bg-[#0d2942] p-7 rounded-xl shadow-md border dark:border-gray-700 hover:shadow-xl">
+
+                    <i class="fa-solid fa-clipboard-check text-3xl text-cyan-600"></i>
+
+                    <h3 class="text-xl font-bold mt-5">
+                        Attendance Tracking
+                    </h3>
+
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-7 mt-3">
+
+                        Maintain digital attendance records and organize
+                        classroom attendance activities.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Feature 4 -->
+
+                <div class="bg-white dark:bg-[#0d2942] p-7 rounded-xl shadow-md border dark:border-gray-700 hover:shadow-xl">
+
+                    <i class="fa-solid fa-book-open-reader text-3xl text-cyan-600"></i>
+
+                    <h3 class="text-xl font-bold mt-5">
+                        Syllabus Tracking
+                    </h3>
+
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-7 mt-3">
+
+                        Monitor syllabus progress and track completed
+                        and upcoming academic topics.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Feature 5 -->
+
+                <div class="bg-white dark:bg-[#0d2942] p-7 rounded-xl shadow-md border dark:border-gray-700 hover:shadow-xl">
+
+                    <i class="fa-solid fa-chart-column text-3xl text-cyan-600"></i>
+
+                    <h3 class="text-xl font-bold mt-5">
+                        Reports & Analytics
+                    </h3>
+
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-7 mt-3">
+
+                        Review academic reports and gain insights into
+                        faculty and departmental activities.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Feature 6 -->
+
+                <div class="bg-white dark:bg-[#0d2942] p-7 rounded-xl shadow-md border dark:border-gray-700 hover:shadow-xl">
+
+                    <i class="fa-solid fa-bullhorn text-3xl text-cyan-600"></i>
+
+                    <h3 class="text-xl font-bold mt-5">
+                        Communication
+                    </h3>
+
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-7 mt-3">
+
+                        Keep faculty members informed through announcements
+                        and academic notifications.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT SECTION ================= -->
+
+    <section id="about"
+        class="py-20 bg-white/70 dark:bg-[#0b2238]">
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+
+
+            <!-- About Cards -->
+
+            <div class="bg-cyan-700 p-10 rounded-2xl text-white">
+
+                <div class="grid grid-cols-2 gap-5">
+
+                    <div class="bg-white/20 p-6 rounded-xl">
+
+                        <i class="fa-solid fa-building-columns text-3xl"></i>
+
+                        <h3 class="font-bold mt-5">
+                            University
+                        </h3>
+
+                        <p class="text-sm mt-2">
+                            Academic Environment
+                        </p>
+
+                    </div>
+
+
+                    <div class="bg-white/20 p-6 rounded-xl">
+
+                        <i class="fa-solid fa-user-tie text-3xl"></i>
+
+                        <h3 class="font-bold mt-5">
+                            Faculty
+                        </h3>
+
+                        <p class="text-sm mt-2">
+                            Faculty Operations
+                        </p>
+
+                    </div>
+
+
+                    <div class="bg-white/20 p-6 rounded-xl">
+
+                        <i class="fa-solid fa-calendar-days text-3xl"></i>
+
+                        <h3 class="font-bold mt-5">
+                            Scheduling
+                        </h3>
+
+                        <p class="text-sm mt-2">
+                            Academic Planning
+                        </p>
+
+                    </div>
+
+
+                    <div class="bg-white/20 p-6 rounded-xl">
+
+                        <i class="fa-solid fa-chart-line text-3xl"></i>
+
+                        <h3 class="font-bold mt-5">
+                            Insights
+                        </h3>
+
+                        <p class="text-sm mt-2">
+                            Performance Reports
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- About Text -->
+
+            <div>
+
+                <p class="text-cyan-600 font-bold">
+                    ABOUT THE SYSTEM
+                </p>
+
+                <h2 class="text-3xl sm:text-4xl font-bold mt-4">
+
+                    Transforming Academic
+
+                    <span class="text-cyan-600">
+                        Management
+                    </span>
+
+                </h2>
+
+                <p class="text-gray-600 dark:text-gray-400 leading-8 mt-6">
+
+                    FAST is a Faculty and Admin Scheduling Tool designed
+                    to bring academic and administrative activities together
+                    through a centralized digital platform.
+
+                </p>
+
+                <p class="text-gray-600 dark:text-gray-400 leading-8 mt-4">
+
+                    The platform provides dedicated interfaces for
+                    administrators and teachers. Its AI-powered timetable
+                    generation supports efficient academic planning.
+
+                </p>
+
+
+                <!-- Points -->
+
+                <div class="space-y-5 mt-8">
+
+                    <div class="flex items-center gap-4">
+
+                        <i class="fa-solid fa-check text-cyan-600"></i>
+
+                        <p class="font-semibold">
+                            Role-based management interfaces
+                        </p>
+
+                    </div>
+
+
+                    <div class="flex items-center gap-4">
+
+                        <i class="fa-solid fa-check text-cyan-600"></i>
+
+                        <p class="font-semibold">
+                            Organized academic workflows
+                        </p>
+
+                    </div>
+
+
+                    <div class="flex items-center gap-4">
+
+                        <i class="fa-solid fa-check text-cyan-600"></i>
+
+                        <p class="font-semibold">
+                            Centralized academic information
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= HOW IT WORKS ================= -->
+
+    <section id="how-it-works" class="py-20">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center mb-14">
+
+                <p class="text-cyan-600 font-bold">
+                    WORKFLOW
+                </p>
+
+                <h2 class="text-3xl sm:text-4xl font-bold mt-4">
+                    How FAST Works
+                </h2>
+
+                <p class="text-gray-500 dark:text-gray-400 mt-4">
+                    A structured approach to academic management.
+                </p>
+
+            </div>
+
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+
+                <!-- Step 1 -->
+
+                <div class="bg-white dark:bg-[#0d2942] p-8 rounded-xl shadow-md border dark:border-gray-700">
+
+                    <div class="w-12 h-12 bg-cyan-100 dark:bg-cyan-950 text-cyan-600 rounded-xl flex items-center justify-center font-bold">
+
+                        01
+
+                    </div>
+
+                    <i class="fa-solid fa-right-to-bracket text-3xl text-cyan-600 mt-7"></i>
+
+                    <h3 class="text-xl font-bold mt-5">
+                        Secure Access
+                    </h3>
+
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-3 leading-7">
+
+                        Authorized users access their respective dashboards
+                        according to their roles.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Step 2 -->
+
+                <div class="bg-white dark:bg-[#0d2942] p-8 rounded-xl shadow-md border dark:border-gray-700">
+
+                    <div class="w-12 h-12 bg-cyan-100 dark:bg-cyan-950 text-cyan-600 rounded-xl flex items-center justify-center font-bold">
+
+                        02
+
+                    </div>
+
+                    <i class="fa-solid fa-gears text-3xl text-cyan-600 mt-7"></i>
+
+                    <h3 class="text-xl font-bold mt-5">
+                        Manage Activities
+                    </h3>
+
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-3 leading-7">
+
+                        Organize subjects, timetables, attendance
+                        and other academic responsibilities.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Step 3 -->
+
+                <div class="bg-white dark:bg-[#0d2942] p-8 rounded-xl shadow-md border dark:border-gray-700">
+
+                    <div class="w-12 h-12 bg-cyan-100 dark:bg-cyan-950 text-cyan-600 rounded-xl flex items-center justify-center font-bold">
+
+                        03
+
+                    </div>
+
+                    <i class="fa-solid fa-chart-simple text-3xl text-cyan-600 mt-7"></i>
+
+                    <h3 class="text-xl font-bold mt-5">
+                        Monitor Progress
+                    </h3>
+
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-3 leading-7">
+
+                        Review academic activities and monitor progress
+                        through organized reports.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CTA SECTION ================= -->
+
+    <section class="py-20 px-6">
+
+        <div class="max-w-6xl mx-auto bg-cyan-700 text-white text-center p-12 sm:p-16 rounded-2xl">
+
+            <i class="fa-solid fa-rocket text-4xl"></i>
+
+            <h2 class="text-3xl sm:text-4xl font-bold mt-6">
+
+                Ready to Access FAST?
+
+            </h2>
+
+            <p class="mt-5 text-white/80 max-w-xl mx-auto leading-7">
+
+                Access your dedicated portal and manage your academic
+                responsibilities through one platform.
+
+            </p>
+
+            <a href="/accounts/login/"
+                class="inline-block mt-8 px-8 py-4 bg-white text-cyan-700 font-bold rounded-lg hover:bg-gray-100">
+
+                Login to Portal
+
+                <i class="fa-solid fa-arrow-right ml-2"></i>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CONTACT SECTION ================= -->
+
+    <section id="contact"
+        class="py-20 bg-white/70 dark:bg-[#0b2238]">
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+
+            <div>
+
+                <p class="text-cyan-600 font-bold">
+                    CONTACT
+                </p>
+
+                <h2 class="text-3xl font-bold mt-4">
+                    Get in Touch
+                </h2>
+
+                <p class="mt-5 text-gray-500 dark:text-gray-400 leading-8">
+
+                    Have questions about the FAST platform?
+                    Contact your university's administration for assistance
+                    and further information.
+
+                </p>
+
+            </div>
+
+
+            <div class="bg-white dark:bg-[#102f4a] p-8 rounded-2xl shadow-md border dark:border-gray-700">
+
+
+                <div class="flex gap-5 items-center mb-7">
+
+                    <div class="w-12 h-12 bg-cyan-100 dark:bg-cyan-950 text-cyan-600 rounded-xl flex items-center justify-center">
+
+                        <i class="fa-solid fa-envelope text-xl"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="font-bold">
+                            Email Support
+                        </h3>
+
+                        <p class="text-sm text-gray-500 mt-1">
+                            Contact your university administration
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="flex gap-5 items-center">
+
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-950 text-blue-600 rounded-xl flex items-center justify-center">
+
+                        <i class="fa-solid fa-building text-xl"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="font-bold">
+                            University Administration
+                        </h3>
+
+                        <p class="text-sm text-gray-500 mt-1">
+                            Academic and technical assistance
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="bg-[#0e2a3a] text-white">
+
+        <div class="max-w-7xl mx-auto px-6 py-14">
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+
+                <!-- Brand -->
+
+                <div>
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="w-11 h-11 bg-cyan-600 rounded-xl flex items-center justify-center">
+
+                            <i class="fa-solid fa-building-columns text-xl"></i>
+
+                        </div>
+
+                        <h2 class="text-2xl font-bold">
+                            FAST
+                        </h2>
+
+                    </div>
+
+                    <p class="text-sm text-gray-400 leading-7 mt-5">
+
+                        Faculty and Admin Scheduling Tool.
+                        A centralized platform for academic management.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Quick Links -->
+
+                <div>
+
+                    <h3 class="font-bold text-lg mb-6">
+                        Quick Links
+                    </h3>
+
+                    <div class="flex flex-col gap-4 text-sm text-gray-400">
+
+                        <a href="#home" class="hover:text-cyan-400">Home</a>
+
+                        <a href="#features" class="hover:text-cyan-400">Features</a>
+
+                        <a href="#about" class="hover:text-cyan-400">About</a>
+
+                        <a href="#contact" class="hover:text-cyan-400">Contact</a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Portals -->
+
+                <div>
+
+                    <h3 class="font-bold text-lg mb-6">
+                        User Portals
+                    </h3>
+
+                    <div class="flex flex-col gap-4 text-sm text-gray-400">
+
+                        <a href="/accounts/login/" class="hover:text-cyan-400">
+                            Login
+                        </a>
+
+                        {% comment %} <a href="{% url 'accounts:teacher_application' %}"
+                            class="hover:text-cyan-400">
+
+                            Apply Now
+
+                        </a> {% endcomment %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- Platform -->
+
+                <div>
+
+                    <h3 class="font-bold text-lg mb-6">
+                        Platform
+                    </h3>
+
+                    <p class="text-sm text-gray-400 leading-7">
+
+                        Designed to organize faculty operations
+                        and academic workflows.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Copyright -->
+
+            <div class="border-t border-gray-700 mt-12 pt-7 flex flex-col sm:flex-row justify-between gap-4 text-sm text-gray-400">
+
+                <p>
+                    © 2026 FAST. All rights reserved.
+                </p>
+
+                <p>
+                    Faculty & Admin Scheduling Tool
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        // Dark / Light Mode
+
+        const themeButton = document.getElementById("theme-toggle");
+        const themeIcon = document.getElementById("theme-icon");
+
+        const savedTheme = localStorage.getItem("fast-theme");
+
+        if (savedTheme === "dark") {
+            document.documentElement.classList.add("dark");
+        }
+
+        function updateThemeIcon() {
+
+            if (document.documentElement.classList.contains("dark")) {
+
+                themeIcon.classList.remove("fa-moon");
+                themeIcon.classList.add("fa-sun");
+
+            } else {
+
+                themeIcon.classList.remove("fa-sun");
+                themeIcon.classList.add("fa-moon");
+
+            }
+
+        }
+
+        updateThemeIcon();
+
+        themeButton.addEventListener("click", function () {
+
+            document.documentElement.classList.toggle("dark");
+
+            if (document.documentElement.classList.contains("dark")) {
+
+                localStorage.setItem("fast-theme", "dark");
+
+            } else {
+
+                localStorage.setItem("fast-theme", "light");
+
+            }
+
+            updateThemeIcon();
+
+        });
+
+
+        // Mobile Menu
+
+        const menuButton = document.getElementById("mobile-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        menuButton.addEventListener("click", function () {
+
+            mobileMenu.classList.toggle("hidden");
+
+        });
+
+        // Close mobile menu after clicking a link
+
+        const menuLinks = mobileMenu.querySelectorAll("a");
+
+        menuLinks.forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                mobileMenu.classList.add("hidden");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
