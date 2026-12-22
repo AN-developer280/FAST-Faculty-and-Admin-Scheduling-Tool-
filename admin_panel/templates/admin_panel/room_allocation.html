@@ -1,0 +1,322 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Room Allocation | FAST{% endblock %}
+{% block page_heading %}Room Allocation{% endblock %}
+
+{% block content %}
+
+<div class="space-y-6">
+
+    <!-- Page Heading -->
+    <div>
+        <h1 class="text-2xl font-bold text-slate-800 dark:text-white">
+            Room Allocation
+        </h1>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Assign classrooms to teachers and manage room schedules.
+        </p>
+    </div>
+
+
+    <!-- Add Room Allocation Form -->
+    <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800">
+
+        <h2 class="mb-5 text-lg font-semibold text-slate-800 dark:text-white">
+            Add Room Allocation
+        </h2>
+
+        <form method="POST" class="space-y-5">
+
+            {% csrf_token %}
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                <!-- Teacher -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Teacher
+                    </label>
+
+                    <select name="teacher"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-cyan-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+
+                        <option value="">Select Teacher</option>
+
+                        {% for teacher in teachers %}
+                        <option value="{{ teacher.id }}">
+                            {{ teacher.name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+
+                <!-- Department -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Department
+                    </label>
+
+                    <select name="department"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-cyan-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+
+                        <option value="">Select Department</option>
+
+                        {% for department in departments %}
+                        <option value="{{ department.id }}">
+                            {{ department.name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+
+                <!-- Semester -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Semester
+                    </label>
+
+                    <select name="semester"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-cyan-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+
+                        <option value="">Select Semester</option>
+
+                        {% for semester in semesters %}
+                        <option value="{{ semester.id }}">
+                            {{ semester.name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+
+                <!-- Subject -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Subject
+                    </label>
+
+                    <select name="subject"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-cyan-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+
+                        <option value="">Select Subject</option>
+
+                        {% for subject in subjects %}
+                        <option value="{{ subject.id }}">
+                            {{ subject.name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+
+                <!-- Room -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Room Number
+                    </label>
+
+                    <input type="text" name="room"
+                        placeholder="e.g. Room 101"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-cyan-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+                </div>
+
+
+                <!-- Floor -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Floor
+                    </label>
+
+                    <select name="floor"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-cyan-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+
+                        <option value="">Select Floor</option>
+                        <option value="Ground Floor">Ground Floor</option>
+                        <option value="First Floor">First Floor</option>
+                        <option value="Second Floor">Second Floor</option>
+                        <option value="Third Floor">Third Floor</option>
+
+                    </select>
+                </div>
+
+
+                <!-- Corridor -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Corridor
+                    </label>
+
+                    <select name="corridor"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-cyan-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+
+                        <option value="">Select Corridor</option>
+                        <option value="A">Corridor A</option>
+                        <option value="B">Corridor B</option>
+                        <option value="C">Corridor C</option>
+                        <option value="D">Corridor D</option>
+
+                    </select>
+                </div>
+
+
+                <!-- Day -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Class Day
+                    </label>
+
+                    <select name="day"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-cyan-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+
+                        <option value="">Select Day</option>
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+
+                    </select>
+                </div>
+
+
+                <!-- Start Time -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Start Time
+                    </label>
+
+                    <input type="time" name="start_time"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-cyan-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+                </div>
+
+
+                <!-- End Time -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        End Time
+                    </label>
+
+                    <input type="time" name="end_time"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-cyan-600 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+                </div>
+
+            </div>
+
+
+            <!-- Submit -->
+            <div class="flex justify-end">
+                <button type="submit"
+                    class="rounded-lg bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-700">
+                    <i class="fa-solid fa-plus mr-2"></i>
+                    Add Allocation
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+
+    <!-- Allocation List -->
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+
+        <div class="border-b border-slate-200 p-5 dark:border-slate-700">
+            <h2 class="font-semibold text-slate-800 dark:text-white">
+                Room Allocation Records
+            </h2>
+
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Overview of assigned classrooms and their schedules.
+            </p>
+        </div>
+
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-left text-sm">
+
+                <thead class="bg-slate-50 text-slate-600 dark:bg-slate-900 dark:text-slate-300">
+                    <tr>
+                        <th class="px-5 py-3">Teacher</th>
+                        <th class="px-5 py-3">Department</th>
+                        <th class="px-5 py-3">Semester</th>
+                        <th class="px-5 py-3">Subject</th>
+                        <th class="px-5 py-3">Room</th>
+                        <th class="px-5 py-3">Floor</th>
+                        <th class="px-5 py-3">Corridor</th>
+                        <th class="px-5 py-3">Day</th>
+                        <th class="px-5 py-3">Time</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+
+                    {% for allocation in allocations %}
+
+                    <tr class="text-slate-700 dark:text-slate-300">
+
+                        <td class="px-5 py-4">
+                            {{ allocation.teacher }}
+                        </td>
+
+                        <td class="px-5 py-4">
+                            {{ allocation.department }}
+                        </td>
+
+                        <td class="px-5 py-4">
+                            {{ allocation.semester }}
+                        </td>
+
+                        <td class="px-5 py-4">
+                            {{ allocation.subject }}
+                        </td>
+
+                        <td class="px-5 py-4 font-medium">
+                            {{ allocation.room }}
+                        </td>
+
+                        <td class="px-5 py-4">
+                            {{ allocation.floor }}
+                        </td>
+
+                        <td class="px-5 py-4">
+                            {{ allocation.corridor }}
+                        </td>
+
+                        <td class="px-5 py-4">
+                            {{ allocation.day }}
+                        </td>
+
+                        <td class="whitespace-nowrap px-5 py-4">
+                            {{ allocation.start_time }} - {{ allocation.end_time }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="9" class="px-5 py-10 text-center text-slate-500 dark:text-slate-400">
+                            No room allocations available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

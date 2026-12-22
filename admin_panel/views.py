@@ -11,6 +11,22 @@ def admin_dashboard(request):
     return render(request, 'admin_panel/dashboard.html')
 def live_classes(request):
     return render(request, 'admin_panel/live_classes.html')
+
+def room_allocation(request):
+
+    context = {
+        'teachers': [],
+        'departments': [],
+        'semesters': [],
+        'subjects': [],
+        'allocations': [],
+    }
+
+    return render(
+        request,
+        'admin_panel/room_allocation.html',
+        context
+    )
 def applications(request):
 
     stats = [

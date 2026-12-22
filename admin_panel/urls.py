@@ -5,6 +5,7 @@ app_name = 'admin_panel'
 urlpatterns = [
     path('', views.admin_dashboard, name='admin_dashboard'),
      path('live-classes/', views.live_classes, name='live_classes'),
+     path('room-allocation/',views.room_allocation,name='room_allocation'),
      path('applications/', views.applications, name='applications'),
      path('teachers/', views.teachers, name='teachers'),
      path('teacher-dashboard/', views.teacher_dashboard, name='teacher_dashboard'),
