@@ -4,6 +4,7 @@ __pycache__/
 db.sqlite3
 .env
 .env.*
+!.env.example
 staticfiles/
 media/
 node_modules/
@@ -11,4 +12,3 @@ node_modules/
 .idea/
 .DS_Store
 Thumbs.db
-!.env.example

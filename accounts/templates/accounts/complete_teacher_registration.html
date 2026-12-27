@@ -1,0 +1,152 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Registration | FAST Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl p-8">
+
+        <h1 class="text-2xl font-bold text-slate-800 mb-2">
+            Complete Your Registration
+        </h1>
+
+        <p class="text-sm text-slate-500 mb-6">
+            Create your FAST Faculty Portal account.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mb-4 p-3 rounded-lg text-sm
+                    {% if message.tags == 'success' %}
+                        bg-green-50 text-green-700
+                    {% else %}
+                        bg-red-50 text-red-700
+                    {% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="space-y-5"
+        >
+            {% csrf_token %}
+
+            <!-- Teacher Name -->
+            <div>
+                <label class="block text-sm font-medium mb-2">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    value="{{ invitation.teacher_name }}"
+                    readonly
+                    class="w-full p-3 border rounded-lg bg-slate-100"
+                >
+            </div>
+
+            <!-- Teacher Email -->
+            <div>
+                <label class="block text-sm font-medium mb-2">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    value="{{ invitation.email }}"
+                    readonly
+                    class="w-full p-3 border rounded-lg bg-slate-100"
+                >
+            </div>
+
+            <!-- Username -->
+            <div>
+                <label class="block text-sm font-medium mb-2">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    required
+                    autocomplete="username"
+                    class="w-full p-3 border rounded-lg"
+                    placeholder="Choose a username"
+                >
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label class="block text-sm font-medium mb-2">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    required
+                    autocomplete="new-password"
+                    class="w-full p-3 border rounded-lg"
+                    placeholder="Create a strong password"
+                >
+            </div>
+
+            <!-- Confirm Password -->
+            <div>
+                <label class="block text-sm font-medium mb-2">
+                    Confirm Password
+                </label>
+
+                <input
+                    type="password"
+                    name="confirm_password"
+                    required
+                    autocomplete="new-password"
+                    class="w-full p-3 border rounded-lg"
+                    placeholder="Enter password again"
+                >
+            </div>
+
+            <!-- CV Upload -->
+            <div>
+                <label class="block text-sm font-medium mb-2">
+                    Upload Your CV
+                </label>
+
+                <input
+                    type="file"
+                    name="cv"
+                    accept=".pdf,application/pdf"
+                    required
+                    class="w-full p-3 border rounded-lg bg-white"
+                >
+
+                <p class="text-xs text-slate-500 mt-2">
+                    Only PDF files are accepted. Maximum file size: 5 MB.
+                </p>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+                type="submit"
+                class="w-full bg-slate-900 hover:bg-slate-700 text-white font-semibold p-3 rounded-lg transition"
+            >
+                Complete Registration
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
